@@ -1,18 +1,50 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myEmail() {
+      return request.auth.token.email;
+    }
+
+    // List of executive emails. Sign-up checks this BEFORE the account exists,
+    // so a single email can be looked up by anyone, but the list itself can't
+    // be downloaded and nobody can change it from the website.
+    match /authorized_emails/{email} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Registration-number counter. A signed-in user may only bump it by one.
+    match /metadata/counters {
+      allow get: if signedIn();
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['memberRegistrationNumber'])
+        && int(request.resource.data.memberRegistrationNumber)
+             == int(resource.data.memberRegistrationNumber) + 1;
+    }
+
+    // Member profiles. You can only read and create your own profile,
+    // and you can only give yourself the "executive" role if your email
+    // is on the authorized list.
+    match /Users/{userId} {
+      allow read: if signedIn() && resource.data.email == myEmail();
+      allow create: if signedIn()
+        && request.resource.data.email.lower() == myEmail().lower()
+        && (request.resource.data.role == 'participant'
+            || (request.resource.data.role == 'executive'
+                && exists(/databases/$(database)/documents/authorized_emails/$(request.resource.data.email))));
+      allow update, delete: if false;
+    }
+
+    // Everything else is closed.
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 4, 29);
+      allow read, write: if false;
     }
   }
 }
