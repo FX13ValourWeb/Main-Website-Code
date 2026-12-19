@@ -25,6 +25,22 @@ body .all-sections.sec {
   overflow: visible;
 }
 
+/* main.css styles these sections by id, so match that weight to get one rhythm */
+body :is(#events-page-section, #projects-page-section, #timeline-section, #executives-page-section) {
+  max-width: var(--home-maxw);
+  margin: 0 auto;
+  padding: clamp(88px, 10vw, 136px) var(--home-gutter) 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+}
+body #executives-page-section {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+body #viewAllExecutivesButton-Wrapper {
+  margin-top: 28px;
+}
+
 .sec-head {
   margin-bottom: clamp(28px, 4vw, 44px);
   max-width: 44rem;
