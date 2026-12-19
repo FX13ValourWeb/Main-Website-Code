@@ -423,7 +423,7 @@ body #events-page-section .event-participate-button {
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(255, 255, 255, 0.5);
   transition:
     color 0.25s ease,
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -544,9 +544,6 @@ body #events-page-section .event-participate-button {
 .aq-intro {
   grid-area: intro;
   align-self: center;
-}
-.aq-intro .sec-title {
-  margin-bottom: clamp(28px, 4vw, 48px);
 }
 .aq-intro h3 {
   margin: 0 0 12px;
@@ -734,6 +731,19 @@ body #events-page-section .event-participate-button {
   font-size: clamp(1.1rem, 1.7vw, 1.35rem);
   line-height: 1.45;
   color: #fff;
+}
+.yr-list a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 123, 255, 0.7);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.yr-list a:hover,
+.yr-list a:focus-visible {
+  color: var(--electric-blue);
+  text-decoration-color: currentColor;
 }
 .yr-next .yr-list p {
   color: var(--text-3);
