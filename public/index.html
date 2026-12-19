@@ -78,6 +78,10 @@
 
     <script>
       document.documentElement.classList.add("js");
+      // Pinned, step-by-step scenes below the hero, unless motion is reduced
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("scenes");
+      }
       // The full intro plays on the first visit of a session; after that it's quicker
       try {
         if (sessionStorage.getItem("fx13-home-intro") === "1") {
@@ -310,12 +314,14 @@
     <!-- Events Section -->
 
     <section class="all-sections sec" id="events-page-section">
-      <header class="sec-head">
-        <h2 class="sec-title">Events</h2>
-        <p class="sec-note">
-          Everything we've run so far, in order. Scroll and our Pathfinders
-          robot drives the route.
-        </p>
+      <header class="sec-head scene-title">
+        <div class="scene-pin">
+          <h2 class="sec-title">Events</h2>
+          <p class="sec-note">
+            Everything we've run so far, in order. Scroll and our Pathfinders
+            robot drives the route.
+          </p>
+        </div>
       </header>
 
       <div class="route">
@@ -623,10 +629,14 @@
     </div>
 
     <section class="all-sections sec" id="projects-page-section">
-      <header class="sec-head">
-        <h2 class="sec-title">Projects</h2>
+      <header class="sec-head scene-title">
+        <div class="scene-pin">
+          <h2 class="sec-title">Projects</h2>
+          <p class="sec-note">Things we design and build ourselves.</p>
+        </div>
       </header>
 
+      <div class="air-scene">
       <div class="air">
         <canvas class="air-canvas" aria-hidden="true"></canvas>
 
@@ -655,15 +665,19 @@
 
         <p class="air-hint">Each speck is fine dust. Move your pointer to fly the drone through it.</p>
       </div>
+      </div>
     </section>
 
     <!-- Club history -->
     <section class="all-sections sec" id="timeline-section">
-      <header class="sec-head">
-        <h2 class="sec-title">Club history</h2>
-        <p class="sec-note">From a small group of enthusiasts to a club with its own website.</p>
+      <header class="sec-head scene-title">
+        <div class="scene-pin">
+          <h2 class="sec-title">Club history</h2>
+          <p class="sec-note">From a small group of enthusiasts to a club with its own website.</p>
+        </div>
       </header>
 
+      <div class="sky-scene">
       <div class="sky">
         <span class="sky-year" style="--x: 2%" aria-hidden="true">2025</span>
         <span class="sky-year" style="--x: 50%" aria-hidden="true">2026</span>
@@ -687,26 +701,29 @@
           <p class="sky-cap-text"></p>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- code for executives section here -->
     <section class="all-sections sec" id="executives-page-section">
-      <header class="crew-head">
-        <div>
+      <header class="sec-head scene-title">
+        <div class="scene-pin">
           <h2 class="sec-title">The people behind it</h2>
           <p class="sec-note">Our two moderators and this year's executive team of eleven.</p>
         </div>
-        <div class="crew-tools">
-          <button class="crew-btn" type="button" data-dir="-1" aria-label="Scroll back" disabled>
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          </button>
-          <button class="crew-btn" type="button" data-dir="1" aria-label="Scroll forward">
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-          <button id="viewAllExecutivesButton">See the full cabinet</button>
-        </div>
       </header>
 
+      <div class="crew-scene">
+      <div class="crew-pin">
+      <div class="crew-tools">
+        <button class="crew-btn" type="button" data-dir="-1" aria-label="Scroll back" disabled>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button class="crew-btn" type="button" data-dir="1" aria-label="Scroll forward">
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <button id="viewAllExecutivesButton">See the full cabinet</button>
+      </div>
       <div class="crew" tabindex="0" aria-label="Moderators and executives, scrolls sideways">
         <div class="crew-track">
           <section class="crew-group" aria-labelledby="crew-mods">
@@ -787,6 +804,8 @@
         </div>
       </div>
       <div class="crew-progress" aria-hidden="true"><span></span></div>
+      </div>
+      </div>
     </section>
 
     <footer id="main-footer">

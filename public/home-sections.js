@@ -13,6 +13,12 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const scenes = document.documentElement.classList.contains("scenes");
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const navH = () => {
+    const n = document.querySelector(".main-navigation-bar");
+    return n ? n.getBoundingClientRect().height : 68;
+  };
 
   /* A tiny scheduler: every section registers a scroll/resize update,
      and they all run in one animation frame. */
@@ -28,6 +34,181 @@
   }
   window.addEventListener("scroll", requestTick, { passive: true });
   window.addEventListener("resize", requestTick, { passive: true });
+
+
+  /* =========================================================
+     TITLE SCENES · stars gather into each section's name,
+     then the name opens out of a thin line
+     ========================================================= */
+  (function story() {
+    if (!scenes) return;
+    const zones = Array.from(document.querySelectorAll(".scene-title")).map((el) => ({
+      el,
+      pin: el.querySelector(".scene-pin"),
+      h2: el.querySelector(".sec-title"),
+      note: el.querySelector(".sec-note"),
+      pts: [],
+      w: 0,
+      h: 0,
+    }));
+    if (!zones.length) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "story-art";
+    canvas.setAttribute("aria-hidden", "true");
+    const bg = document.getElementById("bg-canvas");
+    if (bg && bg.parentNode) bg.parentNode.insertBefore(canvas, bg.nextSibling);
+    else document.body.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+
+    const MAX = window.innerWidth < 640 ? 900 : 1700;
+    const parts = [];
+    for (let i = 0; i < MAX; i++) {
+      parts.push({
+        sx: Math.random(),
+        sy: Math.random(),
+        d: Math.random() * 0.4,
+        ph: Math.random() * Math.PI * 2,
+        sz: 0.8 + Math.random() * 1.3,
+        tw: 0.5 + Math.random() * 1.5,
+      });
+    }
+
+    let W = 0;
+    let H = 0;
+    let dpr = 1;
+
+    function sample(z) {
+      const cs = getComputedStyle(z.h2);
+      const w = Math.max(1, Math.round(z.h2.offsetWidth));
+      const h = Math.max(1, Math.round(z.h2.offsetHeight));
+      z.w = w;
+      z.h = h;
+      const off = document.createElement("canvas");
+      off.width = w;
+      off.height = h;
+      const o = off.getContext("2d", { willReadFrequently: true });
+      o.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      if ("letterSpacing" in o) o.letterSpacing = cs.letterSpacing;
+      o.fillStyle = "#fff";
+      o.textAlign = "center";
+      o.textBaseline = "middle";
+      const words = z.h2.textContent.trim().split(/\s+/);
+      const lines = [];
+      let cur = "";
+      words.forEach((word) => {
+        const test = cur ? cur + " " + word : word;
+        if (cur && o.measureText(test).width > w + 2) {
+          lines.push(cur);
+          cur = word;
+        } else cur = test;
+      });
+      if (cur) lines.push(cur);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize);
+      const top = (h - lines.length * lh) / 2;
+      lines.forEach((l, i) => o.fillText(l, w / 2, top + lh * (i + 0.5)));
+      const data = o.getImageData(0, 0, w, h).data;
+      let step = 2;
+      const grab = (st) => {
+        const out = [];
+        for (let y = 0; y < h; y += st)
+          for (let x = 0; x < w; x += st) if (data[(y * w + x) * 4 + 3] > 128) out.push({ x, y });
+        return out;
+      };
+      let pts = grab(step);
+      while (pts.length > MAX && step < 10) pts = grab(++step);
+      for (let i = pts.length - 1; i > 0; i--) {
+        const j = (Math.random() * (i + 1)) | 0;
+        [pts[i], pts[j]] = [pts[j], pts[i]];
+      }
+      z.pts = pts;
+    }
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      zones.forEach(sample);
+    }
+
+    let running = false;
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      let active = false;
+      zones.forEach((z) => {
+        const r = z.el.getBoundingClientRect();
+        const span = r.height - H;
+        // starts while the title slides up into place, ends as it leaves
+        const p = clamp((H * 0.6 - r.top) / (span + H * 0.6), 0, 1);
+        const gather = clamp(p / 0.42, 0, 1);
+        const open = clamp((p - 0.36) / 0.2, 0, 1);
+        const note = clamp((p - 0.55) / 0.15, 0, 1);
+        const leave = clamp((p - 0.7) / 0.24, 0, 1);
+        z.h2.style.setProperty("--r", ease(open).toFixed(4));
+        if (z.note) z.note.style.setProperty("--n", note.toFixed(3));
+        z.pin.style.setProperty("--out", (1 - leave).toFixed(3));
+        z.pin.style.setProperty("--lift", (ease(leave) * 80).toFixed(1));
+
+        if (r.bottom < 0 || r.top > H || open >= 1 || !z.pts.length) return;
+        active = true;
+        const hr = z.h2.getBoundingClientRect();
+        const ox = hr.left + hr.width / 2 - z.w / 2;
+        const oy = hr.top + hr.height / 2 - z.h / 2;
+        const fade = 1 - open;
+        const n = Math.min(parts.length, Math.max(z.pts.length, 600));
+        for (let i = 0; i < n; i++) {
+          const P = parts[i];
+          const tp = z.pts[i % z.pts.length];
+          const e = ease(clamp((gather - P.d) / 0.6, 0, 1));
+          const sx = P.sx * W + Math.sin(t * 0.0003 + P.ph) * 10;
+          const sy = P.sy * H + Math.cos(t * 0.00025 + P.ph) * 10;
+          const x = sx + (ox + tp.x - sx) * e;
+          const y = sy + (oy + tp.y - sy) * e;
+          const tw = 0.7 + 0.3 * Math.sin(t * 0.002 * P.tw + P.ph);
+          const a = (0.12 + 0.88 * e) * tw * fade;
+          if (a < 0.01) continue;
+          const cr = Math.round(255 - 95 * e);
+          const cg = Math.round(255 - 50 * e);
+          ctx.fillStyle = "rgba(" + cr + "," + cg + ",255," + a.toFixed(3) + ")";
+          const s = P.sz * (1 + (1 - e) * 0.4);
+          ctx.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+      });
+      return active;
+    }
+
+    function loop(t) {
+      if (!draw(t)) {
+        running = false;
+        return;
+      }
+      requestAnimationFrame(loop);
+    }
+    function kick() {
+      if (running) return;
+      running = true;
+      requestAnimationFrame(loop);
+    }
+
+    size();
+    kick();
+    onScroll.push(kick);
+    let rt = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        size();
+        kick();
+      }, 150);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+      zones.forEach(sample);
+      kick();
+    });
+  })();
 
   /* =========================================================
      EVENTS · the Pathfinders route
@@ -147,7 +328,10 @@
       line.style.strokeDashoffset = String(total - shown);
       const done = shown >= total - 1;
       cmd.textContent = done ? "waiting for the next event" : shown < 2 ? "start" : commandAt(p);
-      stops.forEach((s, i) => s.classList.toggle("is-reached", shown >= stopAt[i] - 3));
+      stops.forEach((s, i) => {
+        s.classList.toggle("is-near", shown >= stopAt[i] - 220);
+        s.classList.toggle("is-reached", shown >= stopAt[i] - 3);
+      });
     }
 
     function animate() {
@@ -224,6 +408,43 @@
     let visible = false;
     let running = false;
     const drone = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, manual: false, last: 0 };
+
+    /* Staging: on a big screen the scene pins and scrolling builds it up,
+       copy first, then the dust thickens as the number counts up, then the
+       buttons. On phones the same steps play as the section scrolls by. */
+    const scene = root.closest(".air-scene");
+    const staged = scenes;
+    let pinned = false;
+    let grow = 1;
+    let droneA = 1;
+    function pinCheck() {
+      pinned = staged && window.innerWidth > 900 && window.innerHeight >= 620;
+      if (scene) scene.classList.toggle("is-pinned", pinned);
+      root.classList.toggle("is-staged", staged);
+    }
+    function stage() {
+      if (!staged) return;
+      const vh = window.innerHeight;
+      let q;
+      if (pinned) {
+        const r = scene.getBoundingClientRect();
+        const top = navH();
+        q = clamp((top - r.top) / Math.max(1, r.height - (vh - top)), 0, 1);
+        q = clamp(q * 1.15 + 0.06, 0, 1);
+      } else {
+        const r = root.getBoundingClientRect();
+        q = clamp((vh * 0.95 - r.top) / (r.height + vh * 0.2), 0, 1) * 1.3;
+      }
+      const copy = clamp(q / 0.14, 0, 1);
+      const read = clamp((q - 0.06) / 0.1, 0, 1);
+      grow = ease(clamp((q - 0.1) / 0.5, 0, 1));
+      droneA = clamp((q - 0.3) / 0.15, 0, 1);
+      const pk = clamp((q - 0.62) / 0.14, 0, 1);
+      root.style.setProperty("--s-copy", copy.toFixed(3));
+      root.style.setProperty("--s-read", read.toFixed(3));
+      root.style.setProperty("--s-picks", pk.toFixed(3));
+      root.style.setProperty("--s-click", pk > 0.5 ? "auto" : "none");
+    }
 
     function perUnit() {
       // specks per µg/m³, scaled to the area so phones are not crowded
@@ -385,10 +606,12 @@
       ctx.fillStyle = hg;
       ctx.fillRect(0, 0, W, H);
 
-      // ease the counter toward the selected level
+      // ease the counter toward the selected level (scaled by the scroll staging)
       if (!reduceMotion) {
-        shownLevel += (level - shownLevel) * 0.08;
-        if (Math.abs(level - shownLevel) < 0.3) shownLevel = level;
+        stage();
+        const want = level * grow;
+        shownLevel += (want - shownLevel) * 0.1;
+        if (Math.abs(want - shownLevel) < 0.3) shownLevel = want;
         num.textContent = String(Math.round(shownLevel));
       }
 
@@ -411,7 +634,7 @@
         drone.spin += 0.9;
       }
 
-      const live = Math.round(level * perUnit());
+      const live = Math.round(shownLevel * perUnit());
       const R = 140;
       for (let i = 0; i < dust.length; i++) {
         const p = dust[i];
@@ -448,7 +671,11 @@
         ctx.fill();
       }
 
-      drawDrone(t);
+      if (droneA > 0.01) {
+        ctx.globalAlpha = droneA;
+        drawDrone(t);
+        ctx.globalAlpha = 1;
+      }
     }
 
     function loop(t) {
@@ -465,9 +692,16 @@
       requestAnimationFrame(loop);
     }
 
+    pinCheck();
     size();
-    // settle the dust in place for a still first frame
-    dust.forEach((p, i) => (p.a = i < Math.round(level * perUnit()) ? p.base : 0));
+    if (staged) {
+      shownLevel = 0;
+      num.textContent = "0";
+      stage();
+    } else {
+      // settle the dust in place for a still first frame
+      dust.forEach((p, i) => (p.a = i < Math.round(level * perUnit()) ? p.base : 0));
+    }
     frame(performance.now());
 
     new IntersectionObserver((e) => {
@@ -478,6 +712,7 @@
     window.addEventListener("resize", () => {
       clearTimeout(rt);
       rt = setTimeout(() => {
+        pinCheck();
         size();
         frame(performance.now());
       }, 150);
@@ -525,19 +760,47 @@
       line.style.strokeDasharray = total + " " + total;
     }
 
+    const cap = root.querySelector(".sky-caption");
+    let capTimer = 0;
+    let capShown = -1;
     function caption(i) {
       const li = items[i];
-      if (!li || !capText) return;
-      capWhen.textContent = li.querySelector(".star-when").textContent;
-      capText.innerHTML = li.querySelector(".star-text").innerHTML;
+      if (!li || !capText || i === capShown) return;
+      capShown = i;
       items.forEach((x, j) => x.classList.toggle("is-active", j === i));
+      const fill = () => {
+        capWhen.textContent = li.querySelector(".star-when").textContent;
+        capText.innerHTML = li.querySelector(".star-text").innerHTML;
+        cap.classList.remove("is-swapping");
+      };
+      clearTimeout(capTimer);
+      if (!root.classList.contains("is-staged")) return fill();
+      cap.classList.add("is-swapping");
+      capTimer = setTimeout(fill, 320);
+    }
+
+    const scene = root.closest(".sky-scene");
+    const years = Array.from(root.querySelectorAll(".sky-year"));
+    let pinned = false;
+    function pinCheck() {
+      pinned = scenes && window.innerWidth > 760;
+      if (scene) scene.classList.toggle("is-pinned", pinned);
+      root.classList.toggle("is-staged", pinned);
     }
 
     function update() {
       const r = root.getBoundingClientRect();
       const vh = window.innerHeight;
-      // draw across the time the constellation takes to cross the screen
-      const p = clamp((vh * 0.85 - r.top) / (r.height * 0.9 + vh * 0.25), 0, 1);
+      let p;
+      if (pinned) {
+        // the sky holds still while the line travels from star to star
+        const sr = scene.getBoundingClientRect();
+        const top0 = parseFloat(getComputedStyle(root).top) || 0;
+        p = clamp(((top0 - sr.top) / Math.max(1, sr.height - root.offsetHeight)) * 1.12 + 0.02, 0, 1);
+      } else {
+        // draw across the time the constellation takes to cross the screen
+        p = clamp((vh * 0.85 - r.top) / (r.height * 0.9 + vh * 0.25), 0, 1);
+      }
       const L = reduceMotion ? (p > 0 ? total : 0) : p * total;
       line.style.strokeDashoffset = String(total - L);
       let n = -1;
@@ -545,6 +808,8 @@
         if (L >= l - 1) n = i;
       });
       items.forEach((li, i) => li.classList.toggle("is-lit", i <= n));
+      if (years[0]) years[0].classList.toggle("is-on", n >= 0);
+      if (years[1]) years[1].classList.toggle("is-on", n >= 3);
       if (n !== lit) {
         lit = n;
         if (hover < 0) caption(Math.max(0, n));
@@ -565,6 +830,7 @@
       });
     });
 
+    pinCheck();
     measure();
     caption(0);
     update();
@@ -573,6 +839,7 @@
     window.addEventListener("resize", () => {
       clearTimeout(rt);
       rt = setTimeout(() => {
+        pinCheck();
         measure();
         update();
       }, 120);
@@ -593,6 +860,45 @@
     const btns = Array.from(document.querySelectorAll(".crew-btn"));
     const bar = document.querySelector(".crew-progress span");
     const smooth = reduceMotion ? "auto" : "smooth";
+    const scene = document.querySelector(".crew-scene");
+    const cards = Array.from(crew.querySelectorAll(".crew-card"));
+    let pinned = false;
+
+    /* On a big screen the roster pins and scrolling the page moves it
+       sideways, each person sliding in from the right. */
+    function pinCheck() {
+      pinned = scenes && window.innerWidth > 900 && window.innerHeight >= 600;
+      if (!scene) return;
+      scene.classList.toggle("is-pinned", pinned);
+      if (pinned) {
+        const pinH = window.innerHeight - navH();
+        const max = crew.scrollWidth - crew.clientWidth;
+        scene.style.height = Math.round(pinH + max * 1.1) + "px";
+      } else {
+        scene.style.height = "";
+        cards.forEach((c) => c.style.removeProperty("--in"));
+      }
+      pinScroll();
+    }
+    function pinScroll() {
+      if (!pinned) return;
+      const r = scene.getBoundingClientRect();
+      const pinH = window.innerHeight - navH();
+      const p = clamp((navH() - r.top) / Math.max(1, r.height - pinH), 0, 1);
+      crew.scrollLeft = p * (crew.scrollWidth - crew.clientWidth);
+      const W = window.innerWidth;
+      cards.forEach((c) => {
+        const left = c.getBoundingClientRect().left;
+        c.style.setProperty("--in", ease(clamp((W * 1.02 - left) / (W * 0.3), 0, 1)).toFixed(3));
+      });
+    }
+    // in pinned mode the arrows move the page, which moves the roster
+    function pageStep(dir, px) {
+      const max = crew.scrollWidth - crew.clientWidth;
+      const r = scene.getBoundingClientRect();
+      const span = r.height - (window.innerHeight - navH());
+      window.scrollBy({ top: (px / Math.max(1, max)) * span * dir, behavior: smooth });
+    }
 
     function cardW() {
       const card = crew.querySelector(".crew-card");
@@ -615,13 +921,15 @@
       b.addEventListener("click", () => {
         const w = cardW();
         const step = Math.max(w, Math.floor((crew.clientWidth * 0.8) / w) * w);
-        crew.scrollBy({ left: step * Number(b.dataset.dir), behavior: smooth });
+        if (pinned) pageStep(Number(b.dataset.dir), step);
+        else crew.scrollBy({ left: step * Number(b.dataset.dir), behavior: smooth });
       }),
     );
     crew.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
-      crew.scrollBy({ left: e.key === "ArrowRight" ? cardW() : -cardW(), behavior: smooth });
+      if (pinned) pageStep(e.key === "ArrowRight" ? 1 : -1, cardW());
+      else crew.scrollBy({ left: e.key === "ArrowRight" ? cardW() : -cardW(), behavior: smooth });
     });
 
     // drag with a mouse, with a little momentum when let go
@@ -633,7 +941,7 @@
     let lastT = 0;
     let vel = 0;
     crew.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (pinned || e.pointerType !== "mouse" || e.button !== 0) return;
       down = true;
       moved = false;
       sx = lastX = e.clientX;
@@ -723,6 +1031,14 @@
       });
     }
 
+    pinCheck();
     update();
+    onScroll.push(pinScroll);
+    let rt = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(pinCheck, 150);
+    });
+    window.addEventListener("load", pinCheck);
   })();
 })();

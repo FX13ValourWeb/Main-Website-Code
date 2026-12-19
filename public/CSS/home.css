@@ -34,8 +34,10 @@ body :is(#events-page-section, #projects-page-section, #timeline-section, #execu
   border: 0;
   background: none;
 }
-body #executives-page-section {
+body :is(#events-page-section, #projects-page-section, #timeline-section, #executives-page-section) {
   overflow: visible;
+}
+body #executives-page-section {
   padding-bottom: clamp(40px, 5vw, 72px);
 }
 
@@ -594,20 +596,50 @@ body #events-page-section .stop-next .event-participate-button {
 }
 
 /* the route comes alive once the script has measured it */
-.route.is-live .stop-body {
-  opacity: 0.32;
-  transform: translateY(10px);
+.route.is-live .stop-body > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s ease,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.route.is-live .stop-photo img {
-  filter: grayscale(1) brightness(0.45);
-  transform: scale(1.08);
-}
-.route.is-live .stop.is-reached .stop-body {
+.route.is-live .stop.is-reached .stop-body > * {
   opacity: 1;
   transform: none;
 }
+.route.is-live .stop.is-reached .stop-body > :nth-child(2) { transition-delay: 0.15s; }
+.route.is-live .stop.is-reached .stop-body > :nth-child(3) { transition-delay: 0.3s; }
+.route.is-live .stop.is-reached .stop-body > :nth-child(4) { transition-delay: 0.45s; }
+.route.is-live .stop-photo {
+  clip-path: polygon(25% 50%, 75% 50%, 100% 50%, 75% 50%, 25% 50%, 0 50%);
+  transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.route.is-live .stop.is-reached .stop-photo {
+  clip-path: polygon(25% 2%, 75% 2%, 100% 50%, 75% 98%, 25% 98%, 0 50%);
+}
+.route.is-live .stop-photo img {
+  transform: scale(1.25);
+  filter: brightness(0.6);
+  transition:
+    transform 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.4s ease;
+}
 .route.is-live .stop.is-reached .stop-photo img {
+  transform: none;
   filter: none;
+}
+.route.is-live .stop-node {
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.route.is-live .stop.is-near .stop-node,
+.route.is-live .stop.is-reached .stop-node {
+  opacity: 1;
   transform: none;
 }
 .stop.is-reached .stop-node {
@@ -1143,6 +1175,164 @@ body .crew-tools #viewAllExecutivesButton {
   width: 30%;
   background: rgba(255, 255, 255, 0.7);
   border-radius: 2px;
+}
+
+
+/* =====================================================
+   SCENES · pinned, one thing at a time (motion only)
+   Each section opens on its own screen: stars gather into
+   its name, the name opens out of a thin line, then the
+   section plays out while pinned.
+   ===================================================== */
+.story-art {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.scenes body :is(#events-page-section, #projects-page-section, #timeline-section, #executives-page-section) {
+  padding-top: 0;
+}
+.scenes .scene-title {
+  height: 150vh;
+  /* the section's first scene slides up under the fading title */
+  max-width: none;
+  margin: 0 0 -45vh;
+}
+.scenes .scene-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.scenes .scene-title .sec-title {
+  --r: 0;
+  font-size: clamp(3.4rem, 11vw, 10.5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 0 0 18px;
+  clip-path: inset(calc(50% * (1 - var(--r))) -6% calc(50% * (1 - var(--r))) -6%);
+  transform: scaleX(calc(1.08 - 0.08 * var(--r))) translateY(calc(var(--lift, 0) * -1px));
+  opacity: calc(var(--r) * 40);
+  will-change: clip-path, transform;
+}
+.scenes .scene-title .sec-note {
+  --n: 0;
+  max-width: 34rem;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  opacity: var(--n);
+  transform: translateY(calc((1 - var(--n)) * 24px - var(--lift, 0) * 1px));
+}
+.scenes .scene-pin {
+  opacity: var(--out, 1);
+}
+
+/* projects: the air scene pins while the dust builds */
+.scenes .air-scene.is-pinned {
+  height: 260vh;
+}
+.scenes .air-scene.is-pinned .air {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  min-height: 0;
+  padding: 24px 0;
+  box-sizing: border-box;
+}
+.air.is-staged .air-copy {
+  opacity: var(--s-copy, 1);
+  transform: translateY(calc((1 - var(--s-copy, 1)) * 30px));
+}
+.air.is-staged .air-read {
+  opacity: var(--s-read, 1);
+}
+.air.is-staged .air-picks,
+.air.is-staged .air-hint {
+  opacity: var(--s-picks, 1);
+  transform: translateY(calc((1 - var(--s-picks, 1)) * 24px));
+  pointer-events: var(--s-click, auto);
+}
+
+/* history: the sky pins while the constellation draws */
+.scenes .sky-scene.is-pinned {
+  height: 280vh;
+}
+.scenes .sky-scene.is-pinned .sky {
+  position: sticky;
+  top: calc(68px + max(24px, (100vh - 68px - clamp(480px, 46vw, 620px)) / 2));
+}
+.sky.is-staged .sky-stars li {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.sky.is-staged .sky-stars li.is-lit {
+  opacity: 1;
+}
+.sky.is-staged .sky-stars li .star-dot {
+  transform: scale(0.2);
+}
+.sky.is-staged .sky-stars li.is-lit .star-dot {
+  animation: star-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes star-pop {
+  0% {
+    transform: scale(0.2);
+    box-shadow: 0 0 0 0 rgba(150, 200, 255, 0);
+  }
+  40% {
+    transform: scale(2.6);
+    box-shadow: 0 0 30px 12px rgba(150, 200, 255, 0.9);
+  }
+  100% {
+    transform: scale(1.35);
+    box-shadow: 0 0 10px 2px rgba(150, 200, 255, 0.85);
+  }
+}
+.sky.is-staged .sky-year {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.sky.is-staged .sky-year.is-on {
+  opacity: 1;
+}
+.sky.is-staged .sky-caption > * {
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sky.is-staged .sky-caption.is-swapping > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* people: the roster pins and scrolling moves it sideways */
+.scenes .crew-scene.is-pinned .crew-pin {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.crew-scene.is-pinned .crew {
+  overflow: hidden;
+  cursor: default;
+}
+.crew-pin .crew-tools {
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+.crew-scene.is-pinned .crew-card {
+  opacity: calc(0.1 + 0.9 * var(--in, 1));
+  transform: perspective(900px) translateY(calc((1 - var(--in, 1)) * 70px)) rotateY(calc((1 - var(--in, 1)) * -28deg + var(--ry, 0deg))) rotateX(var(--rx, 0deg));
 }
 
 /* =====================================================
