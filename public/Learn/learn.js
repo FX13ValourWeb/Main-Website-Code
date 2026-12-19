@@ -123,6 +123,11 @@ function sceneProgress(sc) {
   return clamp((navH - r.top) / Math.max(1, total), 0, 1.001);
 }
 
+function sceneOnScreen(sc) {
+  const r = sc.el.getBoundingClientRect();
+  return r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
+}
+
 function updateSteps(sc) {
   const p = sc.p;
   for (const s of sc.steps) {
@@ -306,28 +311,7 @@ function update3D() {
   if (!board) return;
   const byName = Object.fromEntries(scenes.map((s) => [s.name, s]));
   const order = ["hero", "what", "anatomy", "inside"];
-  // The board belongs to whichever 3D scene fills most of the screen. While
-  // that scene's pin is still sliding in or out, the canvas slides with it, so
-  // the board never hangs over the text between scenes.
-  const vh = window.innerHeight;
-  let active = null;
-  let best = 0;
-  let shift = 0;
-  for (const n of order) {
-    const sc = byName[n];
-    if (!sc) continue;
-    const r = sc.el.getBoundingClientRect();
-    const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-    if (seen > best) {
-      best = seen;
-      active = sc;
-      shift = r.top > 0 ? r.top : r.bottom < vh ? r.bottom - vh : 0;
-    }
-  }
-  if (best < vh * 0.04) active = null;
-  const move = active ? `translate3d(0, ${shift.toFixed(1)}px, 0)` : "";
-  canvas3d.style.transform = move;
-  if (hotspotLayer) hotspotLayer.style.transform = move;
+  const active = order.map((n) => byName[n]).find((s) => s && sceneOnScreen(s));
   canvas3d.classList.toggle("is-visible", !!active);
   board.setActive(!!active);
   anatomyActive = active?.name === "anatomy";

@@ -121,8 +121,7 @@
   z-index: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
-  will-change: transform;
+  transition: opacity 0.6s ease;
 }
 #board3d.is-visible {
   opacity: 1;

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e1729" />
+    <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/Images/icons/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/Images/icons/favicon-192.png" />
@@ -77,12 +77,8 @@
 
 
     <script>document.documentElement.classList.add("js");</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" />
-    <link rel="stylesheet" href="CSS/main.css?v=20270101" />
-    <link rel="stylesheet" href="CSS/motion.css?v=20270101" />
-    <link rel="stylesheet" href="CSS/home.css?v=20270101" />
+    <link rel="stylesheet" href="CSS/main.css?v=20261109" />
+    <link rel="stylesheet" href="CSS/motion.css?v=20261109" />
 
     <link
       rel="stylesheet"
@@ -93,7 +89,10 @@
     />
   </head>
 
-  <body class="home">
+  <body>
+    <!-- Interactive Background :DDD -->
+    <canvas id="bg-canvas"></canvas>
+
     <nav class="main-navigation-bar">
       <div class="nav-section links-group">
         <div class="nav-dropdown">
@@ -124,7 +123,7 @@
             Projects <span class="arrow">▾</span>
           </button>
           <div class="dropdown-content">
-            <a href="aerosense.html">AeroSense air map</a>
+            <a href="#projects-page-section">AeroSense Drone</a>
           </div>
         </div>
 
@@ -133,10 +132,9 @@
       </div>
 
       <div class="nav-section logo-container">
-        <a class="brand-title home-brand" href="#home-page-section">
-          <img src="Images/web/logo-128.webp" alt="" width="34" height="34" />
-          FX-13 Valour
-        </a>
+        <h1 class="brand-title">
+          FX-13 <span class="highlight-blue">VALOUR</span>
+        </h1>
       </div>
 
       <div class="nav-section button-group">
@@ -206,7 +204,7 @@
               <span class="arrow">▾</span>
             </button>
             <div class="mobile-dropdown-inner" id="mdInner2">
-              <a href="aerosense.html">AeroSense air map</a>
+              <a href="#projects-page-section">AeroSense Drone</a>
             </div>
           </div>
           <a href="SenatePage.html" class="nav-item-link">Executives</a>
@@ -232,224 +230,306 @@
       </div>
     </nav>
 
-    <main>
-      <!-- ============ HERO ============ -->
-      <section id="top" class="hero" aria-labelledby="hero-title">
-        <span id="home-page-section" class="anchor" aria-hidden="true"></span>
-        <div class="hero-text">
+    <section class="all-sections" id="home-page-section">
+      <div id="home-page-container">
+        <div id="home-page-text">
           <a
-            class="hero-school"
+            class="school-crest"
             href="https://www.facebook.com/SFXGH"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="SFX Greenherald International School"
+            title="SFX Greenherald International School"
           >
             <img
               src="Images/sfx-greenherald-crest-240.png"
-              alt=""
-              width="29"
-              height="32"
+              alt="SFX Greenherald International School crest"
+              width="58"
+              height="64"
             />
-            SFX Greenherald International School, Dhaka
           </a>
-          <h1 id="hero-title" class="hero-title">
-            <span>FX-13</span>
-            <span>Valour</span>
-          </h1>
-          <p class="hero-lede">
-            We're the school's robotics club. We fly a drone over Dhaka to
-            measure its air, run puzzle competitions for the junior classes, and
-            teach anyone who wants to build things.
+          <p id="home-page-text1">
+            Where <span id="typewriter-text" class="highlight-blue"></span
+            ><span class="cursor">|</span>
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-signal" href="#events">See our events</a>
-            <a class="btn btn-quiet" href="learn.html">Take a free course</a>
-          </div>
-          <ul class="hero-socials" aria-label="Follow the club">
-            <li>
-              <a href="https://www.instagram.com/fx13valourrobotics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.facebook.com/SFXGH" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://discord.gg/cw3ZYPXMT" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-                <i class="fa-brands fa-discord" aria-hidden="true"></i>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <figure class="arena" id="arena" aria-labelledby="arena-caption">
-          <div class="arena-board" id="arenaBoard">
-            <svg class="arena-trail" id="arenaTrail" aria-hidden="true">
-              <polyline points="" />
-            </svg>
-            <div class="arena-flag" id="arenaFlag" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 21V3" /><path d="M6 4h11l-2.5 4L17 12H6" /></svg>
-            </div>
-            <div class="arena-robot" id="arenaRobot" aria-hidden="true">
-              <svg viewBox="0 0 40 40">
-                <rect class="wheel" x="5" y="6" width="6" height="11" rx="2" />
-                <rect class="wheel" x="5" y="23" width="6" height="11" rx="2" />
-                <rect class="wheel" x="29" y="6" width="6" height="11" rx="2" />
-                <rect class="wheel" x="29" y="23" width="6" height="11" rx="2" />
-                <rect class="chassis" x="9" y="8" width="22" height="24" rx="5" />
-                <circle class="eye" cx="26" cy="20" r="3.2" />
-              </svg>
-            </div>
-          </div>
-
-          <figcaption class="arena-side">
-            <p id="arena-caption" class="arena-caption">
-              <strong>Pathfinders</strong> is our monthly puzzle for Classes 3
-              and 4. Plan the robot's moves, then run them. Can you reach the
-              flag?
-            </p>
-            <div class="arena-controls" role="group" aria-label="Add a move">
-              <button type="button" data-cmd="F">Forward</button>
-              <button type="button" data-cmd="L">Turn left</button>
-              <button type="button" data-cmd="R">Turn right</button>
-            </div>
-            <ol class="arena-program" id="arenaProgram" aria-label="Your moves" aria-live="polite"></ol>
-            <div class="arena-run">
-              <button type="button" class="btn btn-signal btn-small" id="arenaRun">Run</button>
-              <button type="button" class="btn btn-quiet btn-small" id="arenaClear">Clear</button>
-            </div>
-            <p class="arena-status" id="arenaStatus" role="status">Add up to 16 moves.</p>
-          </figcaption>
-        </figure>
-      </section>
-
-      <!-- ============ COMING UP ============ -->
-      <section class="band upcoming" aria-labelledby="upcoming-title">
-        <div class="upcoming-next">
-          <h2 id="upcoming-title" class="section-title">Coming up</h2>
-          <p class="upcoming-empty">
-            We haven't announced the next event yet.
+          <p id="home-page-text2">FX-13 Valour</p>
+          <p id="home-page-text3">ROBOTICS CLUB</p>
+          <p id="home-page-text4">
+            Welcome to the official website of the FX-13 Valour Robotics Club.
+            Design, Create, and Engineer your journey with us. Join us in this
+            adventure to learn, collaborate together and shape the future of
+            innovation in SFX Greenherald International School and beyond.
           </p>
-          <p class="muted">
-            Dates go up on Instagram first, then here.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-quiet" href="https://www.instagram.com/fx13valourrobotics/" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i> Follow the club
-            </a>
-            <button type="button" class="btn btn-quiet event-participate-button">Event page</button>
+          <button
+            class="event-participate-button"
+            id="event-participate-button-home-page"
+          >
+            <i class="fa-solid fa-arrow-right"></i> Participate in upcoming
+            Event
+          </button>
+          <div id="home-page-socials-container">
+            <ul id="home-page-socials">
+              <li>
+                <a class="social-link" href="https://www.instagram.com/fx13valourrobotics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                </a>
+              </li>
+              <li>
+                <a class="social-link" href="https://discord.gg/cw3ZYPXMT" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                  <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
+        <div id="home-page-image">
+          <img
+            src="Images/Robotics Club Logo.png"
+            alt="FX-13 Valour Robotics club logo"
+          />
+        </div>
+      </div>
+    </section>
 
-        <article class="upcoming-last">
-          <p class="kicker">Most recent</p>
-          <h3>Robotics Without Borders</h3>
-          <p>
-            A two-round competition for Classes 5 to 8, split into juniors (5
-            and 6) and seniors (7 and 8). Everyone sat a written test first; the
-            top eight then presented a robotics project about cleaning up the
-            environment, over Zoom.
-          </p>
-          <details class="fold">
-            <summary>How the rounds worked</summary>
-            <p>
-              Round 1 was an on-site written test: 10 multiple-choice questions
-              and one written answer on maths, engineering, physics and robotics
-              basics, worth 25 marks in total.
+    <!-- Events Section -->
+
+    <section class="all-sections" id="events-page-section">
+      <h1 class="heading" data-reveal>Our Events</h1>
+      <p id="events-page-section-glowing-text"></p>
+      <div id="currentEventContainerWrapper" data-reveal>
+        <div id="currentEventContainer">
+          <!-- CEC = CURRENT EVENT CONTAINER -->
+          <div id="CECcontent" class="is-collapsed" data-nosnippet>
+            <p id="CECheading"><span>Latest Event</span></p>
+            <p class="CECsubheading">Event Details</p>
+            <p class="CECdetails">
+              FX 13 VALOUR ROBOTICS CLUB presents an exciting competition
+              "ROBOTICS WITHOUT BORDERS" combining Engineering, Robotics, and
+              Presentation for students of Classes 5–6 and Classes 7–8. The
+              event will be conducted in two competitive rounds, with
+              participants competing individually (Solo). In Round 1,
+              participants will take an on-site pen-and-paper examination
+              designed to test their speed, accuracy, and foundational knowledge
+              of Mathematics, Engineering and Physics principles, and Robotics
+              fundamentals. The top 8 participants will advance to Round 2,
+              where they will participate in an online presentation through Zoom
+              and showcase a project or solution based on a designated theme
+              connecting robotics and environmental sustainability, such as
+              automated waste management and global cleanup solutions. Event
+              information, announcements, resources, and Zoom details will be
+              provided through the official club website, while finalists will
+              receive further instructions through email. The competition will
+              recognize the top three participants as Champion, First Runner-Up,
+              and Second Runner-Up, with official certificates awarded in
+              recognition of their achievements.
             </p>
-            <p>
-              Round 2 was an online presentation. Finalists could use as many
-              slides as they liked but had a strict eight-minute limit. The top
-              three got certificates as Champion, First Runner-Up and Second
-              Runner-Up.
+            <!-- <img src="/Images/elementor-placeholder-image.png" alt=""> -->
+            <p class="CECsubheading">Category</p>
+            <p class="CECcategories">
+              <span>Category Junior: </span>Class 5 and 6
             </p>
-          </details>
-          <a class="text-link" href="LeaderBoardsRWB.html">See who won</a>
-        </article>
-      </section>
+            <p class="CECcategories">
+              <span>Category Senior: </span>Class 7 and 8
+            </p>
+            <p class="CECsubheading">Event Format</p>
+            <p class="CECdetails">
+              The event will be conducted in two rounds. Round 1 will be an
+              on-site written examination consisting of 10 MCQs and 1 free
+              response question, covering Mathematics, Engineering & Physics,
+              and Robotics fundamentals, with a total of 25 marks. The top 8
+              participants will advance to Round 2, an online presentation and
+              project display conducted via Zoom. Participants may use any
+              number of slides but must complete their presentation within a
+              strict 8-minute time limit, focusing on a designated theme
+              combining robotics and environmental sustainability.
+            </p>
+          </div>
 
-      <!-- ============ EVENTS ============ -->
-      <section id="events" class="band events" aria-labelledby="events-title">
-        <span id="events-page-section" class="anchor" aria-hidden="true"></span>
-        <header class="section-head">
-          <h2 id="events-title" class="section-title">Our events</h2>
-          <p class="muted">
-            Everything we've run so far, newest first. Tap one with a photo
-            gallery to look inside.
-          </p>
-        </header>
-
-        <ul class="event-list">
-          <li
-            class="event-row"
-            id="rwbEventCard"
-            data-modal="rwb-modal"
-            role="button"
-            tabindex="0"
-            aria-haspopup="dialog"
+          <button
+            id="CECtoggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="CECcontent"
           >
-            <div class="event-copy">
-              <h3>Robotics Without Borders</h3>
-              <dl class="facts">
-                <div><dt>Who</dt><dd>Classes 5 to 8, solo</dd></div>
-                <div><dt>Format</dt><dd>Written test, then a project pitch</dd></div>
-              </dl>
-              <p>Our first inter-class competition that mixed engineering with presenting.</p>
-              <a class="text-link" href="LeaderBoardsRWB.html">Leaderboard</a>
+            See full details
+          </button>
+        </div>
+      </div>
+      <div id="events-container-main" data-reveal-stagger="0.12">
+        <div
+          class="event-container"
+          id="pathFindersEventCard"
+          data-modal="pathFinders-modal-conatiner"
+          data-reveal
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+        >
+          <img loading="lazy" decoding="async"
+            src="/Images/PathFinder Event Logo.jpg"
+            alt="Pathfinders event image"
+          />
+          <div class="events-text">
+            <div class="events-heading-div">
+              <span class="events-heading">PATHFINDERS</span>
             </div>
-            <img loading="lazy" decoding="async" src="Images/robotics-without-borders-logo.jpg" alt="Robotics Without Borders logo" width="640" height="480" />
-          </li>
+            <div class="events-tags-div">
+              <span>Class 3 & 4</span>
+              <span>Solo</span>
+            </div>
+            <p class="events-text">
+              Designed for students of Classes 3, 4, and 5, Pathfinders is an
+              exciting challenge that blends logic, problem-solving, and the
+              fundamentals of coding into one engaging experience. Participants
+              will be presented with a grid-based puzzle where a robot must
+              navigate from its starting point to its destination avoiding
+              obstacles along the way. Using a sequence of simple commands such
+              as "MOVE FORWARD" and "TURN RIGHT" or "TURN LEFT", students will
+              “program” the robot’s path, just like real world coding. With
+              increasing levels of difficulty across classes larger grids, more
+              obstacles, and limited command spaces students must think
+              critically, plan efficiently, and execute these commands on paper
+              precisely. The Top Three participants who complete the challenge
+              with the most accurate solutions in the shortest time will be
+              crowned winners! Pathfinders is more than just a competition it’s
+              a journey into the world of programmable thinking, where
+              creativity meets logic and every move counts.
+            </p>
+            <button
+              class="event-container-view-leaderboard"
+              onclick="window.location.href = '/LeaderBoardsPathFinders.html'"
+            >
+              View Leaderboard
+            </button>
+            <p class="event-number">1</p>
+          </div>
+        </div>
 
-          <li class="event-row">
-            <div class="event-copy">
-              <h3>Euphrasie Day</h3>
-              <dl class="facts">
-                <div><dt>When</dt><dd>18 January 2026</dd></div>
-                <div><dt>Who</dt><dd>Classes 3 to 6</dd></div>
-              </dl>
-              <p>Our first Euphrasie Day, with a series of fun activities for the junior classes.</p>
+        <div
+          class="event-container"
+          id="rwbEventCard"
+          data-modal="rwb-modal"
+          data-reveal
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+        >
+          <img loading="lazy" decoding="async"
+            src="/Images/robotics-without-borders-logo.jpg"
+            alt="Robotics Without Borders event logo"
+          />
+          <div class="events-text">
+            <div class="events-heading-div">
+              <span class="events-heading">ROBOTICS WITHOUT BORDERS</span>
             </div>
-            <img loading="lazy" decoding="async" src="Images/web/euphrasie-1.webp" alt="Club members with students on Euphrasie Day" width="1400" height="1050" />
-          </li>
+            <div class="events-tags-div">
+              <span>Classes 5 – 8</span>
+              <span>Solo</span>
+            </div>
+            <p class="events-text">
+              FX 13 VALOUR ROBOTICS CLUB presents an exciting
+              competition "ROBOTICS WITHOUT BORDERS" combining
+              Engineering, Robotics, and Presentation for students of
+              Classes 5–6 and Classes 7–8. The event will be conducted
+              in two competitive rounds, with participants competing
+              individually (Solo). In Round 1, participants will take an
+              on-site pen-and-paper examination designed to test their
+              speed, accuracy, and foundational knowledge of
+              Mathematics, Engineering and Physics principles, and
+              Robotics fundamentals. The top 8 participants will advance
+              to Round 2, where they will participate in an online
+              presentation through Zoom and showcase a project or
+              solution based on a designated theme connecting robotics
+              and environmental sustainability, such as automated waste
+              management and global cleanup solutions. Event
+              information, announcements, resources, and Zoom details
+              will be provided through the official club website, while
+              finalists will receive further instructions through email.
+              The competition will recognize the top three participants
+              as Champion, First Runner-Up, and Second Runner-Up, with
+              official certificates awarded in recognition of their
+              achievements.
+            </p>
+            <button
+              class="event-container-view-leaderboard"
+              onclick="window.location.href = '/LeaderBoardsRWB.html'"
+            >
+              View Leaderboard
+            </button>
+            <p class="event-number">2</p>
+          </div>
+        </div>
 
-          <li
-            class="event-row"
-            id="pathFindersEventCard"
-            data-modal="pathFinders-modal-conatiner"
-            role="button"
-            tabindex="0"
-            aria-haspopup="dialog"
-          >
-            <div class="event-copy">
-              <h3>Pathfinders</h3>
-              <dl class="facts">
-                <div><dt>When</dt><dd>Monthly since 5 November 2025</dd></div>
-                <div><dt>Who</dt><dd>Classes 3 and 4, solo</dd></div>
-              </dl>
-              <p>
-                A grid puzzle solved on paper. Students write out commands like
-                "move forward" and "turn left" to steer a robot around
-                obstacles. Fastest accurate answers win.
-              </p>
-              <a class="text-link" href="LeaderBoardsPathFinders.html">Leaderboard</a>
+        <div class="event-container" data-reveal>
+          <img loading="lazy" decoding="async"
+            src="/Images/Euphrasi Event Logo.jpg"
+            alt="Euphrasie Day event image"
+          />
+          <div class="events-text">
+            <div class="events-heading-div">
+              <span class="events-heading">EUPHRASIE DAY</span>
             </div>
-            <img loading="lazy" decoding="async" src="Images/web/pathfinders-2a.webp" alt="A student working on a Pathfinders puzzle" width="1103" height="827" />
-          </li>
+            <div class="events-tags-div">
+              <span>Classes 5 & 6</span>
+              <span>Solo</span>
+            </div>
+            <p class="events-text">
+              The club hosted its first ever Euphrasie Day activities on January
+              18th, 2026, arranging a series of fun and engaging activities for
+              the students of Classes 3 to 6.
+            </p>
 
-          <li class="event-row">
-            <div class="event-copy">
-              <h3>Robotics Workshop</h3>
-              <dl class="facts">
-                <div><dt>When</dt><dd>21 October 2025</dd></div>
-                <div><dt>Who</dt><dd>Classes 3 to 6</dd></div>
-              </dl>
-              <p>Our very first event: the basics of robotics, and where they show up in daily life.</p>
+            <p class="event-number">3</p>
+          </div>
+        </div>
+
+        <div class="event-container" data-reveal>
+          <img loading="lazy" decoding="async" src="/Images/Workshop.JPG" alt="Robotics workshop event image" />
+          <div class="events-text">
+            <div class="events-heading-div">
+              <span class="events-heading">ROBOTICS WORKSHOP</span>
             </div>
-            <img loading="lazy" decoding="async" src="Images/web/workshop.webp" alt="A small wheeled robot built at the workshop" width="1400" height="933" />
-          </li>
-        </ul>
-      </section>
+            <div class="events-tags-div">
+              <span>Classes 3, 4, 5 & 6</span>
+              <span>Workshop</span>
+            </div>
+            <p class="events-text">
+              The first ever Robotics Workshop was held on October 21st, 2025,
+              where students of Classes 3 to 6 were invited to learn about the
+              basics of robotics and how they can be applied in their daily
+              lives.
+            </p>
+
+            <p class="event-number">4</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Event Details Area -->
+      <div id="up-coming-event-details" data-reveal="scale">
+        <h2>
+          Upcoming Event Status <span id="event-status">INITIALIZING...</span>
+        </h2>
+
+        <p id="upcoming-event-countdown">TO BE DECIDED</p>
+
+        <p id="upcoming-event-date">COMING SOON</p>
+
+        <p id="upcoming-event-description">Stay tuned for updates!</p>
+
+        <button
+          class="event-participate-button"
+          id="event-participate-button-upcoming"
+        >
+          <i class="fa-solid fa-arrow-right"></i> Participate in upcoming Event
+        </button>
+      </div>
+    </section>
 
     <!-- Modal Background -->
     <div id="modalBackground"></div>
@@ -495,32 +575,32 @@
             alt="Event 1"
           />
           <img loading="lazy" decoding="async"
-            src="Images/web/pathfinders-1a.webp"
+            src="/Images/PathFinders 1 Event pics 1.png"
             class="gallery-img"
             alt="Event 2"
           />
           <img loading="lazy" decoding="async"
-            src="Images/web/pathfinders-1b.webp"
+            src="/Images/PathFinders 1 Event pics 2.png"
             class="gallery-img"
             alt="Event 3"
           />
           <img loading="lazy" decoding="async"
-            src="Images/web/pathfinders-1c.webp"
+            src="/Images/PathFinders 1 Event pics 3.png"
             class="gallery-img"
             alt="Event 4"
           />
           <img loading="lazy" decoding="async"
-            src="Images/web/pathfinders-2a.webp"
+            src="/Images/PathFinders 2 Event Pics1.jpg"
             class="gallery-img"
             alt="Event 5"
           />
           <img loading="lazy" decoding="async"
-            src="Images/web/pathfinders-2b.webp"
+            src="/Images/PathFinders 2 Event pics 2.png"
             class="gallery-img"
             alt="Event 6"
           />
           <img loading="lazy" decoding="async"
-            src="Images/web/pathfinders-2c.webp"
+            src="/Images/PathFinders 2 Event pics 3.png"
             class="gallery-img"
             alt="Event 7"
           />
@@ -648,110 +728,434 @@
       </div>
     </div>
 
+    <!-- Code for projects section here -->
+    <section class="all-sections" id="projects-page-section">
+      <h1 class="heading" data-reveal>Our Projects</h1>
 
-      <!-- ============ PROJECTS ============ -->
-      <section id="projects" class="band build" aria-labelledby="build-title">
-        <span id="projects-page-section" class="anchor" aria-hidden="true"></span>
-        <h2 id="build-title" class="section-title">What we're building</h2>
+      <div id="projects-main-container">
+        <div
+          class="project-container"
+          id="project-container1"
+          data-reveal="scale"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+        >
+          <img loading="lazy" decoding="async" src="/Images/Aerosence Project Image.png" alt="Aerosense" />
 
-        <article class="feature feature-aero">
-          <img loading="lazy" decoding="async" src="Images/web/aerosense.webp" alt="The AeroSense AQ-1 drone" width="765" height="550" />
-          <div class="feature-copy">
-            <h3>AeroSense AQ-1</h3>
-            <p>
-              A drone we built to measure air pollution. We flew it at four
-              spots around Dhaka. Above Farmgate, fine dust (PM2.5) averaged
-              190 µg/m³, nearly thirteen times the WHO's daily limit.
+          <div id="project-container1-texts-container">
+            <div id="project-container1-heading">
+              <p>AeroSense AQ&#8209;1</p>
+            </div>
+            <p id="project-container1-texts">
+              Aerosense AQ-1 is one of Valour's finest projects. It is a UAV purpose
+              built for collecting air pollution data. Built from cutting edge,
+              high precision technology the Aerosense is able to record the
+              concentration of air pollutants (such as CO2, SO2) in our
+              atmosphere. AQ-1 is Valour's first steps towards real time
+              sensing, navigation and automated aerial vehicles. We, the
+              innovators of GreenHerald Int. School, aim to develop our society
+              and work for the well being of both our planet and our
+              communities.
             </p>
-            <a class="btn btn-quiet" href="aerosense.html">Open the air map</a>
           </div>
-        </article>
 
-        <article class="feature feature-learn">
-          <div class="feature-copy">
-            <h3>Microcontrollers 101</h3>
-            <p>
-              Our first free course. Take an ESP32 apart in 3D, watch it run a
-              program step by step, then write code for it in your browser. No
-              kit needed.
-            </p>
-            <a class="btn btn-quiet" href="learn.html">Browse courses</a>
+          <p class="projects-number">1</p>
+        </div>
+
+        <!-- AEROSENSE Modal Structure -->
+        <div
+          id="event-modal"
+          class="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <div class="modal-content">
+            <button class="close-modal" id="close-modal-btn" type="button" aria-label="Close">&times;</button>
+
+            <div id="modal-body-content">
+              <!-- Image Area -->
+              <img loading="lazy" decoding="async"
+                src="/Images/Aerosence Project Image.png"
+                id="modal-img"
+                class="modal-main-img"
+                alt="Project Image"
+              />
+
+              <!-- Header Area -->
+              <div class="modal-header-flex">
+                <h2 id="modal-title">AeroSense AQ-1</h2>
+                <span class="modal-tag">Featured Project</span>
+              </div>
+
+              <!-- Description Area -->
+              <div class="modal-scroll-area">
+                <p id="modal-description">
+                  Aerosense AQ-1 is one of Valour's finest projects. It is a UAV
+                  purpose built for collecting air pollution data. Built from
+                  cutting edge, high precision technology the Aerosense is able
+                  to record the concentration of air pollutants (such as CO2,
+                  SO2) in our atmosphere. AQ-1 is Valour's first steps towards
+                  real time sensing, navigation and automated aerial vehicles.
+                  We, the innovators of GreenHerald Int. School, aim to develop
+                  our society and work for the well being of both our planet and
+                  our communities.
+                </p>
+              </div>
+
+              <!-- Action Area -->
+              <div class="modal-action-area">
+                <button
+                  class="view-project-btn"
+                  onclick="try { sessionStorage.setItem('fx13-aero-intro', '1'); } catch (e) {} window.location.href = 'aerosense.html'"
+                >
+                  View more about this Project
+                  <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+              </div>
+            </div>
           </div>
-          <img class="feature-board" loading="lazy" decoding="async" src="Images/web/esp32-board.webp" alt="The ESP32 board you take apart in the course" width="900" height="507" />
-        </article>
-      </section>
-
-      <!-- ============ HISTORY ============ -->
-      <section id="history" class="band history" aria-labelledby="history-title">
-        <span id="timeline-section" class="anchor" aria-hidden="true"></span>
-        <header class="section-head">
-          <h2 id="history-title" class="section-title">How we got here</h2>
-          <p class="muted">From a small group of enthusiasts to a club with its own website.</p>
-        </header>
-        <ol class="route">
-          <li><time>2025</time><p>FX-13 Valour is founded at Greenherald.</p></li>
-          <li><time>Oct 2025</time><p>First event: a robotics workshop for Classes 3 to 6.</p></li>
-          <li><time>Nov 2025</time><p>The first Pathfinders puzzle competition.</p></li>
-          <li><time>Jan 2026</time><p>Euphrasie Day activities for the junior classes.</p></li>
-          <li><time>2026</time><p>We start AeroSense to study Dhaka's air.</p></li>
-          <li><time>2026</time><p>The club declares its first student body.</p></li>
-          <li><time>2026</time><p>Season one of Robotics Without Borders.</p></li>
-          <li><time>Oct 2026</time><p>We become the first club at Greenherald with a public website.</p></li>
-          <li class="route-next"><time>2027</time><p>More courses, more flights, more events.</p></li>
-        </ol>
-      </section>
-
-      <!-- ============ PEOPLE ============ -->
-      <section id="people" class="band people" aria-labelledby="people-title">
-        <span id="executives-page-section" class="anchor" aria-hidden="true"></span>
-        <header class="section-head section-head-row">
-          <h2 id="people-title" class="section-title">The people running it</h2>
-          <a class="btn btn-quiet" href="SenatePage.html">Meet the whole cabinet</a>
-        </header>
-        <ul class="people-strip" id="peopleStrip">
-          <li><img loading="lazy" decoding="async" src="Images/people/ronald-cruz.webp" alt="" width="480" height="600" /><h3>Ronald Cruz</h3><p>Chief Moderator</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/afnan-shah-qureshi.webp" alt="" width="480" height="600" /><h3>Afnan Shah Qureshi</h3><p>Moderator</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/amlan-halder.webp" alt="" width="480" height="600" /><h3>Amlan Halder</h3><p>President</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/ariq-ahmed.webp" alt="" width="480" height="600" /><h3>Ariq Ahmed</h3><p>Vice President</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/shehreen-tasnim-titir.webp" alt="" width="480" height="600" /><h3>Shehreen Tasnim Titir</h3><p>General Secretary</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/avranil-saha.webp" alt="" width="480" height="600" /><h3>Avranil Saha</h3><p>Treasurer</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/neer-barua.webp" alt="" width="480" height="600" /><h3>Neer Barua</h3><p>Head of Technology</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/sheikh-fateema-mehnaz.webp" alt="" width="480" height="600" /><h3>Sheikh Fateema Mehnaz</h3><p>Lead Graphics Designer</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/bipul-saha.webp" alt="" width="480" height="600" /><h3>Bipul Saha</h3><p>Head of Olympiad</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/debarya-panday.webp" alt="" width="480" height="600" /><h3>Debarya Panday</h3><p>Head of Research and Development</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/khondoker-fahim-mahmud.webp" alt="" width="480" height="600" /><h3>Khondoker Fahim Mahmud</h3><p>Head of Event Management</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/azmain-abrar-zaman.webp" alt="" width="480" height="600" /><h3>Md. Azmain Abrar Zaman</h3><p>Head of Public Relations</p></li>
-          <li><img loading="lazy" decoding="async" src="Images/people/sakib-ahmed.webp" alt="" width="480" height="600" /><h3>Sakib Ahmed</h3><p>Head of Human Resources</p></li>
-        </ul>
-        <div class="strip-nav">
-          <button type="button" class="strip-btn" data-dir="-1" aria-label="Scroll back"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-          <button type="button" class="strip-btn" data-dir="1" aria-label="Scroll forward"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-        </div>
-      </section>
-    </main>
-
-    <footer id="main-footer" class="home-footer">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-brand">FX-13 Valour</p>
-          <p class="muted">Robotics club of SFX Greenherald International School.</p>
-        </div>
-        <div>
-          <h2>Get in touch</h2>
-          <p><a href="mailto:fx13valourrobotics@gmail.com">fx13valourrobotics@gmail.com</a></p>
-          <p class="muted">24 Asad Avenue, Mohammadpur, Dhaka 1207</p>
-          <p><a href="contactus.html">Contact form</a></p>
-        </div>
-        <div>
-          <h2>Built by</h2>
-          <p class="muted">Nuban Sami Alam, Shreyan Ahmed and Amlan Halder, for the club.</p>
         </div>
       </div>
-      <p class="footer-small">&copy; <span id="year">2026</span> FX-13 Valour Robotics Club</p>
+    </section>
+
+    <!-- Club Timeline -->
+    <!-- code for clubtimeline hereeee -->
+    <!-- Club History Timeline Section -->
+    <section class="all-sections" id="timeline-section">
+      <h1 class="heading" data-reveal>Club History</h1>
+      <p class="timeline-subtitle" data-reveal>
+        Welcome to the FX-13 Valour. From a small group of enthusiasts to a
+        leading robotics club, here is our journey.
+      </p>
+
+      <div class="horizontal-timeline-wrapper" data-timeline>
+        <div class="timeline-line" data-reveal="line"></div>
+        <div class="timeline-items" data-reveal-stagger="0.1">
+          <!-- Milestone 1 -->
+          <div class="timeline-item" data-reveal>
+            <div class="timeline-year">2025</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>
+                The Official Founding of the FX-13 Valour Robotics Club in
+                Greenherald.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="timeline-item staggered" data-reveal>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>
+                Established a community of members, executives and the time when
+                our first event was held.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="timeline-item" data-reveal>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>
+                Started the first project, AeroSense AQ-1, as an innovative
+                attempt to monitor the air pollution problem in Dhaka.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="timeline-item staggered" data-reveal>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>
+                Declaration of the first student body of the FX-13 Valour
+                Robotics Club.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 5 -->
+          <div class="timeline-item" data-reveal>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>
+                Hosted the first season of Robotics Without Borders, our
+                inter-class robotics, engineering and presentation competition.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 6 -->
+          <div class="timeline-item staggered" data-reveal>
+            <div class="timeline-year">2026</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>
+                On 14th of October 2026, FX-13 Valour Robotics Club becomes the
+                first club in Greenherald to have a publicly available website.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 7 -->
+          <div class="timeline-item" data-reveal>
+            <div class="timeline-year">Ongoing</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <p>And much more to come!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- code for executives section here -->
+    <section class="all-sections" id="executives-page-section">
+      <h1 class="heading" data-reveal>Moderators and Executives</h1>
+
+      <div id="executives-carousel-wrapper" data-reveal="fade">
+        <button
+          class="carousel-btn carousel-prev"
+          aria-label="Previous Executive"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="carousel-track">
+          <div class="exec-node" id="exec-1">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async" src="/Executive Images/Ronald Sir .jpg" alt="Ronald Cruz" />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Ronald Cruz</h3>
+                <p class="exec-role">Chief Moderator</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-2">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Afanan- second moderator.jpg"
+                  alt="Afnan Shah Qureshi"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Afnan Shah Qureshi</h3>
+                <p class="exec-role">Moderator</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-3">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Amlan Halde - President.JPG"
+                  alt="Amlan Halder"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Amlan Halder</h3>
+                <p class="exec-role">President</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-4">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Ariq Ahmed - Vice President.JPG"
+                  alt="Ariq Ahmed"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Ariq Ahmed</h3>
+                <p class="exec-role">Vice President</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-5">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Shehreen Tasnim Titir - General Secretary.JPG"
+                  alt="Shehreen Tasnim Titir"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Shehreen Tasnim Titir</h3>
+                <p class="exec-role">General Secretary</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-6">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async" src="/Executive Images/Avaranil bhaiya.jpg" alt="Avranil Saha" />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Avranil Saha</h3>
+                <p class="exec-role">Treasurer</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-7">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Neer Barua - Head of Technology.JPG"
+                  alt="Neer Barua"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Neer Barua</h3>
+                <p class="exec-role">Head of Technology</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-8">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Sheik Fateema Mehnaz- Lead Graphics Designer.JPG"
+                  alt="Sheikh Fateema Mehnaz"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Sheikh Fateema Mehnaz</h3>
+                <p class="exec-role">Lead Graphics Designer</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-9">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async" src="/Executive Images/Bipul Saha.jpg" alt="Bipul Saha" />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Bipul Saha</h3>
+                <p class="exec-role">Head Of Olympiad</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-10">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async"
+                  src="/Executive Images/Debarya Panday - Head of Reasearch and Development.JPG"
+                  alt="Debarya Panday"
+                />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Debarya Panday</h3>
+                <p class="exec-role">Head of Research and Development</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-11">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async" src="/Executive Images/Fahim bhiaya.jpg" alt="Khondoker Fahim Mahmud" />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Khondoker Fahim Mahmud</h3>
+                <p class="exec-role">Head of Event Management</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-12">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async" src="/Executive Images/Azmain Bhaiya.jpg" alt="Md. Azmain Abrar Zaman" />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Md. Azmain Abrar Zaman</h3>
+                <p class="exec-role">Head of Public Relations</p>
+              </div>
+            </div>
+          </div>
+          <div class="exec-node" id="exec-13">
+            <div class="exec-card-inner">
+              <div class="exec-img-container">
+                <img loading="lazy" decoding="async" src="/Executive Images/Sakib Ahmed.jpg" alt="Sakib Ahmed" />
+              </div>
+              <div class="exec-info">
+                <h3 class="exec-name">Sakib Ahmed</h3>
+                <p class="exec-role">Head of Human Resources</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn carousel-next" aria-label="Next Executive">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div id="viewAllExecutivesButton-Wrapper" data-reveal>
+        <button id="viewAllExecutivesButton">
+          <i class="fa-solid fa-arrow-right"></i> VIEW OUR CABINET
+        </button>
+      </div>
+    </section>
+
+    <footer id="main-footer">
+      <div class="footer-divider"></div>
+
+      <div class="footer-container" data-reveal-stagger="0.1">
+        <div class="footer-section" data-reveal>
+          <h3>Contact Us</h3>
+          <p>
+            <i class="fa-regular fa-envelope"></i> fx13valourrobotics@gmail.com
+          </p>
+          <p>
+            <i class="fa-solid fa-location-dot"></i> 24 Asad Avenue,
+            Mohammadpur, Dhaka – 1207, Bangladesh
+          </p>
+        </div>
+
+        <div class="footer-section" data-reveal>
+          <h3>Development</h3>
+          <p>Built for FX-13 Valour Robotics Club</p>
+          <p>
+            Developed by
+            <span class="dev-link">Nuban Sami Alam</span>,
+            <span class="dev-link">Shreyan Ahmed</span> &amp;
+            <span class="dev-link">Amlan Halder</span>
+          </p>
+        </div>
+
+        <div class="footer-section" data-reveal>
+          <h3>Patrons</h3>
+          <div class="sponsors-grid">
+            <a
+              href="https://www.facebook.com/SFXGH"
+              class="sponsor-box"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>SFX Greenherald International School</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FX-13 Valour Robotics Club. All Systems Operational.</p>
+      </div>
     </footer>
 
-    <script defer src="site.js?v=20270101"></script>
-    <script defer src="home.js?v=20270101"></script>
-    <script type="module" src="index.js?v=20270101"></script>
+    <script defer src="particles.js?v=20261109"></script>
+    <script defer src="site.js?v=20261109"></script>
+    <script type="module" src="index.js?v=20261109"></script>
   </body>
 </html>
