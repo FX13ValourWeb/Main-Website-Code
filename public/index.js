@@ -304,7 +304,7 @@ function setupGallery(panel, isOpen) {
 }
 
 if (modalBackground) {
-  document.querySelectorAll(".event-container[data-modal]").forEach((card) => {
+  document.querySelectorAll("[data-modal]").forEach((card) => {
     const panel = $(card.dataset.modal);
     if (!panel) return;
     const modal = createModal({
@@ -573,7 +573,7 @@ if (cecContent && cecToggle) {
 if (finePointer && !reduceMotion) {
   // Spotlight glow
   document
-    .querySelectorAll(".event-container, .project-container, #currentEventContainer")
+    .querySelectorAll(".ev-row, .feature")
     .forEach((card) => {
       card.classList.add("has-spotlight");
       let raf = 0;

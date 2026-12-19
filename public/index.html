@@ -77,8 +77,9 @@
 
 
     <script>document.documentElement.classList.add("js");</script>
-    <link rel="stylesheet" href="CSS/main.css?v=20261109" />
-    <link rel="stylesheet" href="CSS/motion.css?v=20261109" />
+    <link rel="stylesheet" href="CSS/main.css?v=20270101" />
+    <link rel="stylesheet" href="CSS/motion.css?v=20270101" />
+    <link rel="stylesheet" href="CSS/home.css?v=20270101" />
 
     <link
       rel="stylesheet"
@@ -231,6 +232,11 @@
     </nav>
 
     <section class="all-sections" id="home-page-section">
+      <h1 class="hero-mark" aria-label="FX-13 Valour Robotics Club">
+        <span class="hero-mark-word" aria-hidden="true">FX-13</span>
+        <span class="hero-mark-word" aria-hidden="true">Valour</span>
+      </h1>
+
       <div id="home-page-container">
         <div id="home-page-text">
           <a
@@ -238,131 +244,117 @@
             href="https://www.facebook.com/SFXGH"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="SFX Greenherald International School"
-            title="SFX Greenherald International School"
           >
             <img
               src="Images/sfx-greenherald-crest-240.png"
-              alt="SFX Greenherald International School crest"
-              width="58"
-              height="64"
+              alt=""
+              width="29"
+              height="32"
             />
+            <span>Robotics club of SFX Greenherald International School, Dhaka</span>
           </a>
           <p id="home-page-text1">
             Where <span id="typewriter-text" class="highlight-blue"></span
             ><span class="cursor">|</span>
           </p>
-          <p id="home-page-text2">FX-13 Valour</p>
-          <p id="home-page-text3">ROBOTICS CLUB</p>
           <p id="home-page-text4">
-            Welcome to the official website of the FX-13 Valour Robotics Club.
-            Design, Create, and Engineer your journey with us. Join us in this
-            adventure to learn, collaborate together and shape the future of
-            innovation in SFX Greenherald International School and beyond.
+            Design, build and code with us. We run competitions for the junior
+            classes, fly our own air-quality drone over Dhaka, and teach
+            robotics to anyone at Greenherald who wants to learn.
           </p>
+        </div>
+
+        <aside class="hero-side" aria-label="Quick facts">
+          <dl class="hero-facts">
+            <div><dt>Founded</dt><dd>2025</dd></div>
+            <div><dt>Events so far</dt><dd>4</dd></div>
+            <div><dt>Free courses</dt><dd>1</dd></div>
+          </dl>
           <button
             class="event-participate-button"
             id="event-participate-button-home-page"
           >
-            <i class="fa-solid fa-arrow-right"></i> Participate in upcoming
-            Event
+            Participate in the next event
           </button>
-          <div id="home-page-socials-container">
-            <ul id="home-page-socials">
-              <li>
-                <a class="social-link" href="https://www.instagram.com/fx13valourrobotics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                  <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                  <i class="fa-brands fa-facebook" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a class="social-link" href="https://discord.gg/cw3ZYPXMT" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-                  <i class="fa-brands fa-discord" aria-hidden="true"></i>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div id="home-page-image">
-          <img
-            src="Images/Robotics Club Logo.png"
-            alt="FX-13 Valour Robotics club logo"
-          />
-        </div>
+          <ul id="home-page-socials" aria-label="Follow the club">
+            <li>
+              <a class="social-link" href="https://www.instagram.com/fx13valourrobotics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="https://discord.gg/cw3ZYPXMT" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                <i class="fa-brands fa-discord" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <!-- Events Section -->
 
-    <section class="all-sections" id="events-page-section">
-      <h1 class="heading" data-reveal>Our Events</h1>
-      <p id="events-page-section-glowing-text"></p>
-      <div id="currentEventContainerWrapper" data-reveal>
-        <div id="currentEventContainer">
-          <!-- CEC = CURRENT EVENT CONTAINER -->
-          <div id="CECcontent" class="is-collapsed" data-nosnippet>
-            <p id="CECheading"><span>Latest Event</span></p>
-            <p class="CECsubheading">Event Details</p>
-            <p class="CECdetails">
-              FX 13 VALOUR ROBOTICS CLUB presents an exciting competition
-              "ROBOTICS WITHOUT BORDERS" combining Engineering, Robotics, and
-              Presentation for students of Classes 5–6 and Classes 7–8. The
-              event will be conducted in two competitive rounds, with
-              participants competing individually (Solo). In Round 1,
-              participants will take an on-site pen-and-paper examination
-              designed to test their speed, accuracy, and foundational knowledge
-              of Mathematics, Engineering and Physics principles, and Robotics
-              fundamentals. The top 8 participants will advance to Round 2,
-              where they will participate in an online presentation through Zoom
-              and showcase a project or solution based on a designated theme
-              connecting robotics and environmental sustainability, such as
-              automated waste management and global cleanup solutions. Event
-              information, announcements, resources, and Zoom details will be
-              provided through the official club website, while finalists will
-              receive further instructions through email. The competition will
-              recognize the top three participants as Champion, First Runner-Up,
-              and Second Runner-Up, with official certificates awarded in
-              recognition of their achievements.
-            </p>
-            <!-- <img src="/Images/elementor-placeholder-image.png" alt=""> -->
-            <p class="CECsubheading">Category</p>
-            <p class="CECcategories">
-              <span>Category Junior: </span>Class 5 and 6
-            </p>
-            <p class="CECcategories">
-              <span>Category Senior: </span>Class 7 and 8
-            </p>
-            <p class="CECsubheading">Event Format</p>
-            <p class="CECdetails">
-              The event will be conducted in two rounds. Round 1 will be an
-              on-site written examination consisting of 10 MCQs and 1 free
-              response question, covering Mathematics, Engineering & Physics,
-              and Robotics fundamentals, with a total of 25 marks. The top 8
-              participants will advance to Round 2, an online presentation and
-              project display conducted via Zoom. Participants may use any
-              number of slides but must complete their presentation within a
-              strict 8-minute time limit, focusing on a designated theme
-              combining robotics and environmental sustainability.
-            </p>
-          </div>
-
+    <section class="all-sections sec" id="events-page-section">
+      <div class="next-up" data-reveal>
+        <div class="next-up-now">
+          <h2 class="sec-label">Next event</h2>
+          <p class="next-up-status">Not announced yet</p>
+          <p class="sec-note">
+            Dates go up on our Instagram first. Check back here or on the event
+            page.
+          </p>
           <button
-            id="CECtoggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="CECcontent"
+            class="event-participate-button"
+            id="event-participate-button-upcoming"
           >
-            See full details
+            Go to the event page
           </button>
         </div>
+
+        <article class="next-up-last">
+          <h2 class="sec-label">Latest event</h2>
+          <h3>Robotics Without Borders</h3>
+          <p>
+            A two-round competition for Classes 5 to 8 that mixed engineering,
+            robotics and presenting. Everyone sat a written test first, then the
+            top eight presented a project over Zoom on robots that clean up the
+            environment.
+          </p>
+          <dl class="next-up-facts">
+            <div><dt>Juniors</dt><dd>Classes 5 and 6</dd></div>
+            <div><dt>Seniors</dt><dd>Classes 7 and 8</dd></div>
+            <div><dt>Entry</dt><dd>Solo</dd></div>
+          </dl>
+          <details class="fold">
+            <summary>How the two rounds worked</summary>
+            <p>
+              Round 1 was an on-site written exam: 10 multiple-choice questions
+              and one free-response question on maths, engineering, physics and
+              robotics basics, for 25 marks.
+            </p>
+            <p>
+              Round 2 was an online presentation over Zoom. Finalists could use
+              any number of slides but had a strict eight-minute limit. The top
+              three were named Champion, First Runner-Up and Second Runner-Up
+              and received certificates.
+            </p>
+          </details>
+        </article>
       </div>
-      <div id="events-container-main" data-reveal-stagger="0.12">
-        <div
-          class="event-container"
+
+      <header class="sec-head" data-reveal>
+        <h2 class="sec-title">Our events</h2>
+        <p class="sec-note">Everything we've hosted so far. Open one for photos and details.</p>
+      </header>
+
+      <ul class="ev-list" data-reveal-stagger="0.08">
+        <li
+          class="ev-row"
           id="pathFindersEventCard"
           data-modal="pathFinders-modal-conatiner"
           data-reveal
@@ -370,48 +362,24 @@
           tabindex="0"
           aria-haspopup="dialog"
         >
-          <img loading="lazy" decoding="async"
-            src="/Images/PathFinder Event Logo.jpg"
-            alt="Pathfinders event image"
-          />
-          <div class="events-text">
-            <div class="events-heading-div">
-              <span class="events-heading">PATHFINDERS</span>
-            </div>
-            <div class="events-tags-div">
-              <span>Class 3 & 4</span>
-              <span>Solo</span>
-            </div>
-            <p class="events-text">
-              Designed for students of Classes 3, 4, and 5, Pathfinders is an
-              exciting challenge that blends logic, problem-solving, and the
-              fundamentals of coding into one engaging experience. Participants
-              will be presented with a grid-based puzzle where a robot must
-              navigate from its starting point to its destination avoiding
-              obstacles along the way. Using a sequence of simple commands such
-              as "MOVE FORWARD" and "TURN RIGHT" or "TURN LEFT", students will
-              “program” the robot’s path, just like real world coding. With
-              increasing levels of difficulty across classes larger grids, more
-              obstacles, and limited command spaces students must think
-              critically, plan efficiently, and execute these commands on paper
-              precisely. The Top Three participants who complete the challenge
-              with the most accurate solutions in the shortest time will be
-              crowned winners! Pathfinders is more than just a competition it’s
-              a journey into the world of programmable thinking, where
-              creativity meets logic and every move counts.
+          <img loading="lazy" decoding="async" src="/Images/pathfinders-900.jpg" alt="A student working on a Pathfinders puzzle" width="900" height="675" />
+          <div class="ev-body">
+            <h3>Pathfinders</h3>
+            <p class="ev-tags"><span>Classes 3 and 4</span><span>Solo</span><span>Monthly</span></p>
+            <p class="ev-text">
+              A grid puzzle solved on paper. Students write out commands like
+              "move forward" and "turn left" to steer a robot past obstacles to
+              its goal. The most accurate, fastest answers win.
             </p>
-            <button
-              class="event-container-view-leaderboard"
-              onclick="window.location.href = '/LeaderBoardsPathFinders.html'"
-            >
-              View Leaderboard
-            </button>
-            <p class="event-number">1</p>
           </div>
-        </div>
+          <div class="ev-actions">
+            <a class="ev-link" href="LeaderBoardsPathFinders.html">Leaderboard</a>
+            <span class="ev-open" aria-hidden="true">Details</span>
+          </div>
+        </li>
 
-        <div
-          class="event-container"
+        <li
+          class="ev-row"
           id="rwbEventCard"
           data-modal="rwb-modal"
           data-reveal
@@ -419,116 +387,45 @@
           tabindex="0"
           aria-haspopup="dialog"
         >
-          <img loading="lazy" decoding="async"
-            src="/Images/robotics-without-borders-logo.jpg"
-            alt="Robotics Without Borders event logo"
-          />
-          <div class="events-text">
-            <div class="events-heading-div">
-              <span class="events-heading">ROBOTICS WITHOUT BORDERS</span>
-            </div>
-            <div class="events-tags-div">
-              <span>Classes 5 – 8</span>
-              <span>Solo</span>
-            </div>
-            <p class="events-text">
-              FX 13 VALOUR ROBOTICS CLUB presents an exciting
-              competition "ROBOTICS WITHOUT BORDERS" combining
-              Engineering, Robotics, and Presentation for students of
-              Classes 5–6 and Classes 7–8. The event will be conducted
-              in two competitive rounds, with participants competing
-              individually (Solo). In Round 1, participants will take an
-              on-site pen-and-paper examination designed to test their
-              speed, accuracy, and foundational knowledge of
-              Mathematics, Engineering and Physics principles, and
-              Robotics fundamentals. The top 8 participants will advance
-              to Round 2, where they will participate in an online
-              presentation through Zoom and showcase a project or
-              solution based on a designated theme connecting robotics
-              and environmental sustainability, such as automated waste
-              management and global cleanup solutions. Event
-              information, announcements, resources, and Zoom details
-              will be provided through the official club website, while
-              finalists will receive further instructions through email.
-              The competition will recognize the top three participants
-              as Champion, First Runner-Up, and Second Runner-Up, with
-              official certificates awarded in recognition of their
-              achievements.
+          <img loading="lazy" decoding="async" src="/Images/robotics-without-borders-logo.jpg" alt="Robotics Without Borders logo" width="640" height="480" />
+          <div class="ev-body">
+            <h3>Robotics Without Borders</h3>
+            <p class="ev-tags"><span>Classes 5 to 8</span><span>Solo</span><span>Two rounds</span></p>
+            <p class="ev-text">
+              A written test on maths, physics and robotics, then a live project
+              pitch for the top eight.
             </p>
-            <button
-              class="event-container-view-leaderboard"
-              onclick="window.location.href = '/LeaderBoardsRWB.html'"
-            >
-              View Leaderboard
-            </button>
-            <p class="event-number">2</p>
           </div>
-        </div>
+          <div class="ev-actions">
+            <a class="ev-link" href="LeaderBoardsRWB.html">Leaderboard</a>
+            <span class="ev-open" aria-hidden="true">Details</span>
+          </div>
+        </li>
 
-        <div class="event-container" data-reveal>
-          <img loading="lazy" decoding="async"
-            src="/Images/Euphrasi Event Logo.jpg"
-            alt="Euphrasie Day event image"
-          />
-          <div class="events-text">
-            <div class="events-heading-div">
-              <span class="events-heading">EUPHRASIE DAY</span>
-            </div>
-            <div class="events-tags-div">
-              <span>Classes 5 & 6</span>
-              <span>Solo</span>
-            </div>
-            <p class="events-text">
-              The club hosted its first ever Euphrasie Day activities on January
-              18th, 2026, arranging a series of fun and engaging activities for
-              the students of Classes 3 to 6.
+        <li class="ev-row" data-reveal>
+          <img loading="lazy" decoding="async" src="/Images/Euphrasi Event Logo.jpg" alt="Euphrasie Day logo" width="640" height="480" />
+          <div class="ev-body">
+            <h3>Euphrasie Day</h3>
+            <p class="ev-tags"><span>18 January 2026</span><span>Classes 3 to 6</span></p>
+            <p class="ev-text">
+              Our first Euphrasie Day, with a series of fun activities
+              for the junior classes.
             </p>
-
-            <p class="event-number">3</p>
           </div>
-        </div>
+        </li>
 
-        <div class="event-container" data-reveal>
-          <img loading="lazy" decoding="async" src="/Images/Workshop.JPG" alt="Robotics workshop event image" />
-          <div class="events-text">
-            <div class="events-heading-div">
-              <span class="events-heading">ROBOTICS WORKSHOP</span>
-            </div>
-            <div class="events-tags-div">
-              <span>Classes 3, 4, 5 & 6</span>
-              <span>Workshop</span>
-            </div>
-            <p class="events-text">
-              The first ever Robotics Workshop was held on October 21st, 2025,
-              where students of Classes 3 to 6 were invited to learn about the
-              basics of robotics and how they can be applied in their daily
-              lives.
+        <li class="ev-row" data-reveal>
+          <img loading="lazy" decoding="async" src="/Images/workshop-900.jpg" alt="A small wheeled robot from the workshop" width="900" height="600" />
+          <div class="ev-body">
+            <h3>Robotics Workshop</h3>
+            <p class="ev-tags"><span>21 October 2025</span><span>Classes 3 to 6</span></p>
+            <p class="ev-text">
+              Our first ever event: the basics of robotics, and where they show
+              up in everyday life.
             </p>
-
-            <p class="event-number">4</p>
           </div>
-        </div>
-      </div>
-
-      <!-- Upcoming Event Details Area -->
-      <div id="up-coming-event-details" data-reveal="scale">
-        <h2>
-          Upcoming Event Status <span id="event-status">INITIALIZING...</span>
-        </h2>
-
-        <p id="upcoming-event-countdown">TO BE DECIDED</p>
-
-        <p id="upcoming-event-date">COMING SOON</p>
-
-        <p id="upcoming-event-description">Stay tuned for updates!</p>
-
-        <button
-          class="event-participate-button"
-          id="event-participate-button-upcoming"
-        >
-          <i class="fa-solid fa-arrow-right"></i> Participate in upcoming Event
-        </button>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <!-- Modal Background -->
@@ -729,197 +626,63 @@
     </div>
 
     <!-- Code for projects section here -->
-    <section class="all-sections" id="projects-page-section">
-      <h1 class="heading" data-reveal>Our Projects</h1>
+    <section class="all-sections sec" id="projects-page-section">
+      <header class="sec-head" data-reveal>
+        <h2 class="sec-title">Our projects</h2>
+        <p class="sec-note">Things we design and build ourselves.</p>
+      </header>
 
-      <div id="projects-main-container">
-        <div
-          class="project-container"
-          id="project-container1"
-          data-reveal="scale"
-          role="button"
-          tabindex="0"
-          aria-haspopup="dialog"
-        >
-          <img loading="lazy" decoding="async" src="/Images/Aerosence Project Image.png" alt="Aerosense" />
-
-          <div id="project-container1-texts-container">
-            <div id="project-container1-heading">
-              <p>AeroSense AQ&#8209;1</p>
-            </div>
-            <p id="project-container1-texts">
-              Aerosense AQ-1 is one of Valour's finest projects. It is a UAV purpose
-              built for collecting air pollution data. Built from cutting edge,
-              high precision technology the Aerosense is able to record the
-              concentration of air pollutants (such as CO2, SO2) in our
-              atmosphere. AQ-1 is Valour's first steps towards real time
-              sensing, navigation and automated aerial vehicles. We, the
-              innovators of GreenHerald Int. School, aim to develop our society
-              and work for the well being of both our planet and our
-              communities.
-            </p>
-          </div>
-
-          <p class="projects-number">1</p>
+      <a
+        class="feature"
+        href="aerosense.html"
+        data-reveal
+      >
+        <div class="feature-media">
+          <img loading="lazy" decoding="async" src="/Images/Aerosence Project Image.png" alt="The AeroSense AQ-1 drone" width="765" height="550" />
         </div>
-
-        <!-- AEROSENSE Modal Structure -->
-        <div
-          id="event-modal"
-          class="modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-        >
-          <div class="modal-content">
-            <button class="close-modal" id="close-modal-btn" type="button" aria-label="Close">&times;</button>
-
-            <div id="modal-body-content">
-              <!-- Image Area -->
-              <img loading="lazy" decoding="async"
-                src="/Images/Aerosence Project Image.png"
-                id="modal-img"
-                class="modal-main-img"
-                alt="Project Image"
-              />
-
-              <!-- Header Area -->
-              <div class="modal-header-flex">
-                <h2 id="modal-title">AeroSense AQ-1</h2>
-                <span class="modal-tag">Featured Project</span>
-              </div>
-
-              <!-- Description Area -->
-              <div class="modal-scroll-area">
-                <p id="modal-description">
-                  Aerosense AQ-1 is one of Valour's finest projects. It is a UAV
-                  purpose built for collecting air pollution data. Built from
-                  cutting edge, high precision technology the Aerosense is able
-                  to record the concentration of air pollutants (such as CO2,
-                  SO2) in our atmosphere. AQ-1 is Valour's first steps towards
-                  real time sensing, navigation and automated aerial vehicles.
-                  We, the innovators of GreenHerald Int. School, aim to develop
-                  our society and work for the well being of both our planet and
-                  our communities.
-                </p>
-              </div>
-
-              <!-- Action Area -->
-              <div class="modal-action-area">
-                <button
-                  class="view-project-btn"
-                  onclick="try { sessionStorage.setItem('fx13-aero-intro', '1'); } catch (e) {} window.location.href = 'aerosense.html'"
-                >
-                  View more about this Project
-                  <i class="fa-solid fa-arrow-right-long"></i>
-                </button>
-              </div>
-            </div>
-          </div>
+        <div class="feature-body">
+          <p class="sec-label">Research project</p>
+          <h3>AeroSense AQ-1</h3>
+          <p>
+            A drone we built to measure air pollution over Dhaka. On its first
+            flights we measured the air at four busy spots around the city. Above
+            Farmgate, fine dust (PM2.5) averaged 190 µg/m³, nearly thirteen times
+            the WHO's daily limit.
+          </p>
+          <span class="feature-cta">Explore the air map</span>
         </div>
-      </div>
+      </a>
     </section>
 
     <!-- Club Timeline -->
     <!-- code for clubtimeline hereeee -->
     <!-- Club History Timeline Section -->
-    <section class="all-sections" id="timeline-section">
-      <h1 class="heading" data-reveal>Club History</h1>
-      <p class="timeline-subtitle" data-reveal>
-        Welcome to the FX-13 Valour. From a small group of enthusiasts to a
-        leading robotics club, here is our journey.
-      </p>
-
-      <div class="horizontal-timeline-wrapper" data-timeline>
-        <div class="timeline-line" data-reveal="line"></div>
-        <div class="timeline-items" data-reveal-stagger="0.1">
-          <!-- Milestone 1 -->
-          <div class="timeline-item" data-reveal>
-            <div class="timeline-year">2025</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>
-                The Official Founding of the FX-13 Valour Robotics Club in
-                Greenherald.
-              </p>
-            </div>
-          </div>
-
-          <!-- Milestone 2 -->
-          <div class="timeline-item staggered" data-reveal>
-            <div class="timeline-year">2026</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>
-                Established a community of members, executives and the time when
-                our first event was held.
-              </p>
-            </div>
-          </div>
-
-          <!-- Milestone 3 -->
-          <div class="timeline-item" data-reveal>
-            <div class="timeline-year">2026</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>
-                Started the first project, AeroSense AQ-1, as an innovative
-                attempt to monitor the air pollution problem in Dhaka.
-              </p>
-            </div>
-          </div>
-
-          <!-- Milestone 4 -->
-          <div class="timeline-item staggered" data-reveal>
-            <div class="timeline-year">2026</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>
-                Declaration of the first student body of the FX-13 Valour
-                Robotics Club.
-              </p>
-            </div>
-          </div>
-
-          <!-- Milestone 5 -->
-          <div class="timeline-item" data-reveal>
-            <div class="timeline-year">2026</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>
-                Hosted the first season of Robotics Without Borders, our
-                inter-class robotics, engineering and presentation competition.
-              </p>
-            </div>
-          </div>
-
-          <!-- Milestone 6 -->
-          <div class="timeline-item staggered" data-reveal>
-            <div class="timeline-year">2026</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>
-                On 14th of October 2026, FX-13 Valour Robotics Club becomes the
-                first club in Greenherald to have a publicly available website.
-              </p>
-            </div>
-          </div>
-
-          <!-- Milestone 7 -->
-          <div class="timeline-item" data-reveal>
-            <div class="timeline-year">Ongoing</div>
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <p>And much more to come!</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section class="all-sections sec" id="timeline-section">
+      <header class="sec-head" data-reveal>
+        <h2 class="sec-title">Club history</h2>
+        <p class="sec-note">From a small group of enthusiasts to a club with its own website.</p>
+      </header>
+      <ol class="history" data-reveal-stagger="0.06">
+        <li data-reveal><time>2025</time><p>The FX-13 Valour Robotics Club is founded at Greenherald.</p></li>
+        <li data-reveal><time>Oct 2025</time><p>Our first event, a robotics workshop for Classes 3 to 6.</p></li>
+        <li data-reveal><time>Nov 2025</time><p>The first round of Pathfinders, our monthly puzzle competition.</p></li>
+        <li data-reveal><time>Jan 2026</time><p>Euphrasie Day activities for the junior classes.</p></li>
+        <li data-reveal><time>2026</time><p>We start AeroSense AQ-1 to study Dhaka's air.</p></li>
+        <li data-reveal><time>2026</time><p>The club declares its first student body.</p></li>
+        <li data-reveal><time>2026</time><p>Season one of Robotics Without Borders.</p></li>
+        <li data-reveal><time>Oct 2026</time><p>We become the first club at Greenherald with a public website.</p></li>
+        <li data-reveal><time>Next</time><p>Much more to come.</p></li>
+      </ol>
     </section>
 
     <!-- code for executives section here -->
-    <section class="all-sections" id="executives-page-section">
-      <h1 class="heading" data-reveal>Moderators and Executives</h1>
+    <section class="all-sections sec" id="executives-page-section">
+      <header class="sec-head sec-head-row" data-reveal>
+        <div>
+          <h2 class="sec-title">The people behind it</h2>
+          <p class="sec-note">Our moderators and this year's executive team.</p>
+        </div>
+      </header>
 
       <div id="executives-carousel-wrapper" data-reveal="fade">
         <button
@@ -1103,7 +866,7 @@
 
       <div id="viewAllExecutivesButton-Wrapper" data-reveal>
         <button id="viewAllExecutivesButton">
-          <i class="fa-solid fa-arrow-right"></i> VIEW OUR CABINET
+          See the full cabinet
         </button>
       </div>
     </section>
@@ -1154,8 +917,8 @@
       </div>
     </footer>
 
-    <script defer src="particles.js?v=20261109"></script>
-    <script defer src="site.js?v=20261109"></script>
-    <script type="module" src="index.js?v=20261109"></script>
+    <script defer src="particles.js?v=20270101"></script>
+    <script defer src="site.js?v=20270101"></script>
+    <script type="module" src="index.js?v=20270101"></script>
   </body>
 </html>
