@@ -158,6 +158,10 @@ body #home-page-section::before {
   color: #f2f4f8;
   white-space: nowrap;
 }
+.hero-mark-word {
+  display: inline-block;
+  will-change: clip-path, transform;
+}
 .hero-mark-word:last-child {
   /* the second word is drawn in outline, so the stars show through */
   color: transparent;
@@ -168,18 +172,61 @@ body #home-page-section::before {
     color: #f2f4f8;
   }
 }
+/* ---------- intro ----------
+   1. stars gather into the logo (hero-intro.js)
+   2. the wordmark opens from a thin slice
+   3. the intro text and facts rise in */
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.hero-art.is-on {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero-mark-word {
-    animation: mark-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: mark-slice 1.1s cubic-bezier(0.77, 0, 0.18, 1) 1.75s both;
   }
   .hero-mark-word:last-child {
-    animation-delay: 0.12s;
+    animation-delay: 1.87s;
+  }
+  body #home-page-container {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.6s both;
+  }
+  .home-quick .hero-mark-word {
+    animation-duration: 0.8s;
+    animation-delay: 0.35s;
+  }
+  .home-quick .hero-mark-word:last-child {
+    animation-delay: 0.42s;
+  }
+  .home-quick body #home-page-container {
+    animation-delay: 0.8s;
   }
 }
-@keyframes mark-in {
+@keyframes mark-slice {
+  0% {
+    clip-path: inset(49.5% 0 49.5% 0);
+    opacity: 0;
+    transform: scaleX(1.08);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(-10% -5% -10% -5%);
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(0.16em);
+    transform: translateY(18px);
   }
 }
 

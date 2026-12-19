@@ -76,7 +76,16 @@
     />
 
 
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+      document.documentElement.classList.add("js");
+      // The full intro plays on the first visit of a session; after that it's quicker
+      try {
+        if (sessionStorage.getItem("fx13-home-intro") === "1") {
+          document.documentElement.classList.add("home-quick");
+        }
+        sessionStorage.setItem("fx13-home-intro", "1");
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="CSS/main.css?v=20270101" />
     <link rel="stylesheet" href="CSS/motion.css?v=20270101" />
     <link rel="stylesheet" href="CSS/home.css?v=20270101" />
@@ -232,6 +241,7 @@
     </nav>
 
     <section class="all-sections" id="home-page-section">
+      <canvas id="heroArt" class="hero-art" aria-hidden="true"></canvas>
       <h1 class="hero-mark" aria-label="FX-13 Valour Robotics Club">
         <span class="hero-mark-word" aria-hidden="true">FX-13</span>
         <span class="hero-mark-word" aria-hidden="true">Valour</span>
@@ -919,6 +929,7 @@
 
     <script defer src="particles.js?v=20270101"></script>
     <script defer src="site.js?v=20270101"></script>
+    <script defer src="hero-intro.js?v=20270101"></script>
     <script type="module" src="index.js?v=20270101"></script>
   </body>
 </html>
