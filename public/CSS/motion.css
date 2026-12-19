@@ -277,3 +277,341 @@ body.modal-open .back-to-top {
     transition-delay: 0s;
   }
 }
+
+/* =====================================================
+   NAVBAR · 2027 refresh
+   Logo on the left, links in the middle, account on the
+   right. Clear over the stars, frosted once you scroll.
+   ===================================================== */
+.main-navigation-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 68px;
+  padding: 0 clamp(20px, 3.5vw, 56px);
+  background-color: rgba(10, 12, 16, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: none;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.main-navigation-bar:hover {
+  background-color: rgba(10, 12, 16, 0.55);
+  box-shadow: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.main-navigation-bar.is-scrolled,
+.main-navigation-bar.is-scrolled:hover {
+  background-color: rgba(10, 12, 16, 0.82);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  box-shadow: none;
+}
+.main-navigation-bar::after {
+  height: 1px !important;
+  box-shadow: none !important;
+}
+
+/* brand: club mark + name, top left */
+.main-navigation-bar .logo-container {
+  order: -1;
+  justify-content: flex-start;
+}
+.main-navigation-bar .brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.main-navigation-bar .brand-title::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: url("/Images/icons/favicon-192.png") center / contain no-repeat;
+}
+.main-navigation-bar .brand-title .highlight-blue {
+  color: #fff;
+  text-shadow: none;
+  font-weight: 400;
+}
+
+/* links: centred, quiet, a small dot marks where you are */
+.main-navigation-bar .links-group {
+  justify-content: center;
+  gap: clamp(18px, 2.2vw, 34px);
+}
+.main-navigation-bar .nav-item-link,
+.main-navigation-bar .dropdown-trigger {
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 1;
+  font-size: 0.95rem;
+  font-weight: 450;
+  padding: 6px 0;
+}
+.main-navigation-bar .nav-item-link:hover,
+.main-navigation-bar .dropdown-trigger:hover,
+.main-navigation-bar .nav-item-link.is-active,
+.main-navigation-bar .dropdown-trigger.is-active {
+  color: #fff;
+}
+.main-navigation-bar .nav-item-link::after,
+.main-navigation-bar .nav-item-link:hover::after {
+  width: 4px;
+  height: 4px;
+  left: 50%;
+  bottom: -6px;
+  border-radius: 50%;
+  transform: translateX(-50%) scale(0);
+  background-color: var(--electric-blue);
+  transition: transform 0.25s ease;
+}
+.main-navigation-bar .nav-item-link.is-active::after {
+  width: 4px;
+  transform: translateX(-50%) scale(1);
+}
+
+/* the posters/rules menu moves to the end of the links as "More" */
+.main-navigation-bar .links-group > .nav-dropdown:first-child {
+  order: 99;
+}
+.main-navigation-bar .new-dropdown-btn.menu-icon-btn {
+  font-size: 0.95rem;
+  gap: 6px;
+}
+.main-navigation-bar .new-dropdown-btn.menu-icon-btn i {
+  display: none;
+}
+.main-navigation-bar .new-dropdown-btn.menu-icon-btn::before {
+  content: "More";
+}
+.main-navigation-bar .new-dropdown-btn.menu-icon-btn::after {
+  content: "▾";
+  font-size: 0.8em;
+  transition: transform 0.3s ease;
+}
+.main-navigation-bar .nav-dropdown:hover .new-dropdown-btn.menu-icon-btn::after,
+.main-navigation-bar .nav-dropdown:focus-within .new-dropdown-btn.menu-icon-btn::after {
+  transform: rotate(180deg);
+}
+.main-navigation-bar .new-dropdown-btn.menu-icon-btn:hover {
+  transform: none;
+  text-shadow: none;
+}
+.main-navigation-bar .multi-section-dropdown {
+  left: auto;
+  right: 0;
+  transform: translateY(8px);
+}
+.main-navigation-bar .nav-dropdown:hover .multi-section-dropdown,
+.main-navigation-bar .nav-dropdown:focus-within .multi-section-dropdown {
+  transform: translateY(0);
+}
+
+/* dropdown panels */
+.main-navigation-bar .dropdown-content {
+  top: calc(100% + 14px);
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(18, 21, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.main-navigation-bar .dropdown-content a {
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+.main-navigation-bar .dropdown-content a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  padding-left: 12px;
+}
+.main-navigation-bar .dropdown-subheader {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  padding: 8px 12px 4px;
+}
+.main-navigation-bar .dropdown-section:not(:last-child) {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+/* account buttons, right-aligned */
+.main-navigation-bar .button-group {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.main-navigation-bar :is(#Contact-Button, #Sign-in-Button, #Profile-Button) {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  box-shadow: none;
+  transform: none;
+}
+.main-navigation-bar :is(#Contact-Button, #Sign-in-Button) a {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.main-navigation-bar .button-group #Contact-Button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.78);
+}
+.main-navigation-bar .button-group #Contact-Button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+  color: #fff;
+}
+.main-navigation-bar :is(#Sign-in-Button, #Profile-Button) {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.main-navigation-bar #Sign-in-Button a {
+  color: #fff;
+}
+.main-navigation-bar :is(#Sign-in-Button, #Profile-Button):hover {
+  background: var(--electric-blue);
+  border-color: var(--electric-blue);
+  box-shadow: none;
+  transform: none;
+}
+.main-navigation-bar #Profile-Button .icon-wrapper img {
+  filter: brightness(0) invert(1);
+}
+
+/* phones and small tablets: mark + name on the left, menu on the right */
+@media (max-width: 860px) {
+  .main-navigation-bar {
+    display: flex;
+    min-height: 60px;
+    padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+  }
+  .main-navigation-bar .brand-title {
+    font-size: 1rem;
+  }
+  .main-navigation-bar .mobile-menu-toggle {
+    font-size: 1.25rem;
+  }
+  .mobile-menu-overlay {
+    background-color: rgba(10, 12, 16, 0.97);
+  }
+  .mobile-menu-overlay .dropdown-subheader {
+    text-transform: none;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .mobile-buttons :is(#Contact-Button-Mobile, #Sign-in-Button-Mobile, #Profile-Button-Mobile),
+  .mobile-buttons :is(#Contact-Button-Mobile, #Sign-in-Button-Mobile) a {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    border-radius: 8px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .main-navigation-bar .brand-title .highlight-blue {
+    display: none;
+  }
+  .main-navigation-bar #Contact-Button {
+    display: none;
+  }
+}
+
+/* =====================================================
+   FOOTER · 2027 refresh
+   ===================================================== */
+#main-footer {
+  padding: 0 clamp(20px, 5vw, 64px) 28px;
+}
+#main-footer .footer-divider {
+  height: 1px;
+  max-width: 1240px;
+  margin: clamp(110px, 14vw, 180px) auto 44px;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: none;
+}
+#main-footer .footer-container {
+  max-width: 1240px;
+  gap: 32px 48px;
+}
+#main-footer .footer-section h3 {
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+#main-footer .footer-section p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 1;
+  color: rgba(232, 236, 244, 0.82);
+  margin-bottom: 8px;
+}
+#main-footer .footer-section p i {
+  color: rgba(255, 255, 255, 0.45);
+  margin-right: 4px;
+}
+#main-footer .dev-link {
+  font-weight: 600;
+  color: #fff;
+}
+#main-footer .dev-link:hover {
+  text-shadow: none;
+}
+#main-footer .sponsor-box {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  opacity: 1;
+  color: rgba(232, 236, 244, 0.82);
+  border-radius: 8px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: transparent;
+}
+#main-footer .sponsor-box:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  transform: none;
+}
+#main-footer .sponsors-grid {
+  display: block;
+}
+#main-footer .footer-bottom {
+  max-width: 1240px;
+  margin: 44px auto 0;
+  text-align: left;
+  border-top: 0;
+  padding-top: 0;
+  font-size: 0.85rem;
+  opacity: 1;
+  color: rgba(255, 255, 255, 0.4);
+}
+@media (max-width: 768px) {
+  #main-footer .footer-container {
+    text-align: left;
+  }
+}

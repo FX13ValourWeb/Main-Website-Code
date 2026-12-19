@@ -100,6 +100,23 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    /* The club name in the bar takes you home */
+    const brand = nav.querySelector(".brand-title");
+    if (brand) {
+      brand.setAttribute("role", "link");
+      brand.setAttribute("tabindex", "0");
+      brand.setAttribute("aria-label", "FX-13 Valour home");
+      const goHome = () => {
+        const onHome = /^\/(index\.html)?$/.test(location.pathname);
+        if (onHome) window.scrollTo({ top: 0, behavior: "smooth" });
+        else location.href = "/";
+      };
+      brand.addEventListener("click", goHome);
+      brand.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") goHome();
+      });
+    }
+
     /* Mobile menu */
     const toggle = document.getElementById("mobileToggle");
     const menu = document.getElementById("mobileMenu");

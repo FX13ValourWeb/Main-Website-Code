@@ -543,7 +543,7 @@
   async function boot() {
     initExitWash();
     try {
-      const res = await fetch("AeroSense/aerosense-data.json?v=20261109");
+      const res = await fetch("AeroSense/aerosense-data.json?v=20270101");
       DATA = await res.json();
     } catch (e) {
       $("#details").insertAdjacentHTML("afterbegin", '<p class="note">The data couldn’t load. Please refresh the page.</p>');
