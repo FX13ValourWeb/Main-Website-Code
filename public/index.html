@@ -310,13 +310,12 @@
     <!-- Events Section -->
 
     <section class="all-sections sec" id="events-page-section">
-      <div class="next-up" data-reveal>
-        <div class="next-up-now">
-          <h2 class="sec-label">Next event</h2>
-          <p class="next-up-status">Not announced yet</p>
-          <p class="sec-note">
-            Dates go up on our Instagram first. Check back here or on the event
-            page.
+      <div class="ev-head">
+        <h2 class="sec-title">Events</h2>
+        <div class="ev-next">
+          <p>
+            <strong>Next event:</strong> not announced yet. Dates go up on our
+            Instagram first.
           </p>
           <button
             class="event-participate-button"
@@ -325,117 +324,86 @@
             Go to the event page
           </button>
         </div>
-
-        <article class="next-up-last">
-          <h2 class="sec-label">Latest event</h2>
-          <h3>Robotics Without Borders</h3>
-          <p>
-            A two-round competition for Classes 5 to 8 that mixed engineering,
-            robotics and presenting. Everyone sat a written test first, then the
-            top eight presented a project over Zoom on robots that clean up the
-            environment.
-          </p>
-          <dl class="next-up-facts">
-            <div><dt>Juniors</dt><dd>Classes 5 and 6</dd></div>
-            <div><dt>Seniors</dt><dd>Classes 7 and 8</dd></div>
-            <div><dt>Entry</dt><dd>Solo</dd></div>
-          </dl>
-          <details class="fold">
-            <summary>How the two rounds worked</summary>
-            <p>
-              Round 1 was an on-site written exam: 10 multiple-choice questions
-              and one free-response question on maths, engineering, physics and
-              robotics basics, for 25 marks.
-            </p>
-            <p>
-              Round 2 was an online presentation over Zoom. Finalists could use
-              any number of slides but had a strict eight-minute limit. The top
-              three were named Champion, First Runner-Up and Second Runner-Up
-              and received certificates.
-            </p>
-          </details>
-        </article>
       </div>
 
-      <header class="sec-head" data-reveal>
-        <h2 class="sec-title">Our events</h2>
-        <p class="sec-note">Everything we've hosted so far. Open one for photos and details.</p>
-      </header>
-
-      <ul class="ev-list" data-reveal-stagger="0.08">
-        <li
-          class="ev-row"
-          id="pathFindersEventCard"
-          data-modal="pathFinders-modal-conatiner"
-          data-reveal
-          role="button"
-          tabindex="0"
-          aria-haspopup="dialog"
-        >
-          <img loading="lazy" decoding="async" src="/Images/pathfinders-900.jpg" alt="A student working on a Pathfinders puzzle" width="900" height="675" />
-          <div class="ev-body">
-            <h3>Pathfinders</h3>
-            <p class="ev-tags"><span>Classes 3 and 4</span><span>Solo</span><span>Monthly</span></p>
+      <div class="ev-index">
+        <ul class="ev-list">
+          <li
+            class="ev-row is-active"
+            id="pathFindersEventCard"
+            data-modal="pathFinders-modal-conatiner"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+          >
+            <span class="ev-when">Every month</span>
+            <h3 class="ev-name">Pathfinders</h3>
+            <span class="ev-who">Classes 3 and 4</span>
+            <img class="ev-img" loading="lazy" decoding="async" src="/Images/pathfinders-900.jpg" alt="Pathfinders participants with their teacher" width="900" height="675" />
             <p class="ev-text">
               A grid puzzle solved on paper. Students write out commands like
               "move forward" and "turn left" to steer a robot past obstacles to
               its goal. The most accurate, fastest answers win.
             </p>
-          </div>
-          <div class="ev-actions">
             <a class="ev-link" href="LeaderBoardsPathFinders.html">Leaderboard</a>
-            <span class="ev-open" aria-hidden="true">Details</span>
-          </div>
-        </li>
+          </li>
 
-        <li
-          class="ev-row"
-          id="rwbEventCard"
-          data-modal="rwb-modal"
-          data-reveal
-          role="button"
-          tabindex="0"
-          aria-haspopup="dialog"
-        >
-          <img loading="lazy" decoding="async" src="/Images/robotics-without-borders-logo.jpg" alt="Robotics Without Borders logo" width="640" height="480" />
-          <div class="ev-body">
-            <h3>Robotics Without Borders</h3>
-            <p class="ev-tags"><span>Classes 5 to 8</span><span>Solo</span><span>Two rounds</span></p>
+          <li
+            class="ev-row"
+            id="rwbEventCard"
+            data-modal="rwb-modal"
+            role="button"
+            tabindex="0"
+            aria-haspopup="dialog"
+          >
+            <span class="ev-when">2026</span>
+            <h3 class="ev-name">Robotics Without Borders</h3>
+            <span class="ev-who">Classes 5 to 8</span>
+            <img class="ev-img" loading="lazy" decoding="async" src="/Images/robotics-without-borders-logo.jpg" alt="Robotics Without Borders logo" width="640" height="480" />
             <p class="ev-text">
-              A written test on maths, physics and robotics, then a live project
-              pitch for the top eight.
+              A written test on maths, physics and robotics for everyone, then a
+              live project pitch over Zoom for the top eight.
             </p>
-          </div>
-          <div class="ev-actions">
             <a class="ev-link" href="LeaderBoardsRWB.html">Leaderboard</a>
-            <span class="ev-open" aria-hidden="true">Details</span>
-          </div>
-        </li>
+          </li>
 
-        <li class="ev-row" data-reveal>
-          <img loading="lazy" decoding="async" src="/Images/Euphrasi Event Logo.jpg" alt="Euphrasie Day logo" width="640" height="480" />
-          <div class="ev-body">
-            <h3>Euphrasie Day</h3>
-            <p class="ev-tags"><span>18 January 2026</span><span>Classes 3 to 6</span></p>
+          <li class="ev-row" tabindex="0">
+            <span class="ev-when">18 Jan 2026</span>
+            <h3 class="ev-name">Euphrasie Day</h3>
+            <span class="ev-who">Classes 3 to 6</span>
+            <img class="ev-img" loading="lazy" decoding="async" src="/Images/Euphrasi Event Logo.jpg" alt="Euphrasie Day logo" width="640" height="480" />
             <p class="ev-text">
-              Our first Euphrasie Day, with a series of fun activities
-              for the junior classes.
+              Our first Euphrasie Day, with a series of fun activities for the
+              junior classes.
             </p>
-          </div>
-        </li>
+          </li>
 
-        <li class="ev-row" data-reveal>
-          <img loading="lazy" decoding="async" src="/Images/workshop-900.jpg" alt="A small wheeled robot from the workshop" width="900" height="600" />
-          <div class="ev-body">
-            <h3>Robotics Workshop</h3>
-            <p class="ev-tags"><span>21 October 2025</span><span>Classes 3 to 6</span></p>
+          <li class="ev-row" tabindex="0">
+            <span class="ev-when">21 Oct 2025</span>
+            <h3 class="ev-name">Robotics Workshop</h3>
+            <span class="ev-who">Classes 3 to 6</span>
+            <img class="ev-img" loading="lazy" decoding="async" src="/Images/workshop-900.jpg" alt="A small wheeled robot from the workshop" width="900" height="600" />
             <p class="ev-text">
               Our first ever event: the basics of robotics, and where they show
               up in everyday life.
             </p>
+          </li>
+        </ul>
+
+        <figure class="ev-preview" aria-hidden="true">
+          <div class="ev-preview-frame">
+            <img src="/Images/pathfinders-900.jpg" alt="" width="900" height="675" decoding="async" loading="lazy" />
           </div>
-        </li>
-      </ul>
+          <figcaption>
+            <span class="ev-preview-text">
+              A grid puzzle solved on paper. Students write out commands like
+              "move forward" and "turn left" to steer a robot past obstacles to
+              its goal. The most accurate, fastest answers win.
+            </span>
+            <span class="ev-preview-hint">Click for photos and details</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- Modal Background -->
@@ -635,54 +603,67 @@
       </div>
     </div>
 
-    <!-- Code for projects section here -->
     <section class="all-sections sec" id="projects-page-section">
-      <header class="sec-head" data-reveal>
-        <h2 class="sec-title">Our projects</h2>
-        <p class="sec-note">Things we design and build ourselves.</p>
-      </header>
-
-      <a
-        class="feature"
-        href="aerosense.html"
-        data-reveal
-      >
-        <div class="feature-media">
-          <img loading="lazy" decoding="async" src="/Images/Aerosence Project Image.png" alt="The AeroSense AQ-1 drone" width="765" height="550" />
-        </div>
-        <div class="feature-body">
-          <p class="sec-label">Research project</p>
+      <a class="aq" href="aerosense.html">
+        <div class="aq-intro">
+          <h2 class="sec-title">Projects</h2>
           <h3>AeroSense AQ-1</h3>
           <p>
             A drone we built to measure air pollution over Dhaka. On its first
-            flights we measured the air at four busy spots around the city. Above
-            Farmgate, fine dust (PM2.5) averaged 190 µg/m³, nearly thirteen times
-            the WHO's daily limit.
+            flights we measured the air at four busy spots around the city.
           </p>
-          <span class="feature-cta">Explore the air map</span>
+          <span class="aq-cta">Explore the air map</span>
         </div>
+        <div class="aq-media">
+          <img loading="lazy" decoding="async" src="/Images/Aerosence Project Image.png" alt="The AeroSense AQ-1 drone" width="765" height="550" />
+        </div>
+        <figure class="aq-chart">
+          <figcaption>Average fine dust (PM2.5) on each flight, in µg/m³</figcaption>
+          <ol>
+            <li style="--v: 190.1"><span>Farmgate</span><i></i><b>190</b></li>
+            <li style="--v: 83.9"><span>Manik Mia Avenue</span><i></i><b>84</b></li>
+            <li style="--v: 81.4"><span>Sobhanbagh</span><i></i><b>81</b></li>
+            <li style="--v: 49.6"><span>Bijoy Sarani</span><i></i><b>50</b></li>
+          </ol>
+          <p class="aq-limit">
+            The WHO's daily limit is 15. Above Farmgate the air was nearly
+            thirteen times that.
+          </p>
+        </figure>
       </a>
     </section>
 
-    <!-- Club Timeline -->
-    <!-- code for clubtimeline hereeee -->
-    <!-- Club History Timeline Section -->
+    <!-- Club history -->
     <section class="all-sections sec" id="timeline-section">
-      <header class="sec-head" data-reveal>
+      <header class="sec-head">
         <h2 class="sec-title">Club history</h2>
         <p class="sec-note">From a small group of enthusiasts to a club with its own website.</p>
       </header>
-      <ol class="history" data-reveal-stagger="0.06">
-        <li data-reveal><time>2025</time><p>The FX-13 Valour Robotics Club is founded at Greenherald.</p></li>
-        <li data-reveal><time>Oct 2025</time><p>Our first event, a robotics workshop for Classes 3 to 6.</p></li>
-        <li data-reveal><time>Nov 2025</time><p>The first round of Pathfinders, our monthly puzzle competition.</p></li>
-        <li data-reveal><time>Jan 2026</time><p>Euphrasie Day activities for the junior classes.</p></li>
-        <li data-reveal><time>2026</time><p>We start AeroSense AQ-1 to study Dhaka's air.</p></li>
-        <li data-reveal><time>2026</time><p>The club declares its first student body.</p></li>
-        <li data-reveal><time>2026</time><p>Season one of Robotics Without Borders.</p></li>
-        <li data-reveal><time>Oct 2026</time><p>We become the first club at Greenherald with a public website.</p></li>
-        <li data-reveal><time>Next</time><p>Much more to come.</p></li>
-      </ol>
+
+      <div class="yr">
+        <p class="yr-num" aria-hidden="true">2025</p>
+        <ol class="yr-list" aria-label="2025">
+          <li><p>The FX-13 Valour Robotics Club is founded at Greenherald.</p></li>
+          <li><time>Oct</time><p>Our first event, a robotics workshop for Classes 3 to 6.</p></li>
+          <li><time>Nov</time><p>The first round of Pathfinders, our monthly puzzle competition.</p></li>
+        </ol>
+      </div>
+      <div class="yr">
+        <p class="yr-num" aria-hidden="true">2026</p>
+        <ol class="yr-list" aria-label="2026">
+          <li><time>Jan</time><p>Euphrasie Day activities for the junior classes.</p></li>
+          <li><p>We start AeroSense AQ-1 to study Dhaka's air.</p></li>
+          <li><p>The club declares its first student body.</p></li>
+          <li><p>Season one of Robotics Without Borders.</p></li>
+          <li><time>Oct</time><p>We become the first club at Greenherald with a public website.</p></li>
+        </ol>
+      </div>
+      <div class="yr yr-next">
+        <p class="yr-num" aria-hidden="true">Next</p>
+        <ol class="yr-list" aria-label="Next">
+          <li><p>Much more to come.</p></li>
+        </ol>
+      </div>
     </section>
 
     <!-- code for executives section here -->
@@ -930,6 +911,7 @@
     <script defer src="particles.js?v=20270101"></script>
     <script defer src="site.js?v=20270101"></script>
     <script defer src="hero-intro.js?v=20270101"></script>
+    <script defer src="home-sections.js?v=20270101"></script>
     <script type="module" src="index.js?v=20270101"></script>
   </body>
 </html>

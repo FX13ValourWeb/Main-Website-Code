@@ -573,7 +573,7 @@ if (cecContent && cecToggle) {
 if (finePointer && !reduceMotion) {
   // Spotlight glow
   document
-    .querySelectorAll(".ev-row, .feature")
+    .querySelectorAll(".aq")
     .forEach((card) => {
       card.classList.add("has-spotlight");
       let raf = 0;
