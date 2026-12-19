@@ -69,3 +69,77 @@
     io.observe(chart);
   }
 })();
+
+/* ---------- the people: a sideways roster ---------- */
+(function () {
+  "use strict";
+  const crew = document.querySelector(".crew");
+  if (!crew) return;
+  const btns = Array.from(document.querySelectorAll(".crew-btn"));
+  const bar = document.querySelector(".crew-progress span");
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function step() {
+    const card = crew.querySelector(".crew-card");
+    const w = card ? card.getBoundingClientRect().width + 20 : 300;
+    // move by whole cards, about a screenful at a time
+    return Math.max(w, Math.floor((crew.clientWidth * 0.8) / w) * w);
+  }
+
+  function update() {
+    const max = crew.scrollWidth - crew.clientWidth;
+    const x = crew.scrollLeft;
+    btns[0].disabled = x <= 2;
+    btns[1].disabled = x >= max - 2;
+    if (bar) {
+      const shown = crew.clientWidth / crew.scrollWidth;
+      bar.style.width = (shown * 100).toFixed(2) + "%";
+      bar.style.transform = "translateX(" + ((max > 0 ? x / max : 0) * (1 / shown - 1) * 100).toFixed(2) + "%)";
+    }
+  }
+
+  btns.forEach((b) =>
+    b.addEventListener("click", () => {
+      crew.scrollBy({ left: step() * Number(b.dataset.dir), behavior: smooth ? "smooth" : "auto" });
+    }),
+  );
+  crew.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const card = crew.querySelector(".crew-card");
+    const w = card ? card.getBoundingClientRect().width + 20 : 300;
+    crew.scrollBy({ left: e.key === "ArrowRight" ? w : -w, behavior: smooth ? "smooth" : "auto" });
+  });
+
+  // drag to scroll with a mouse
+  let down = false;
+  let sx = 0;
+  let sl = 0;
+  let moved = false;
+  crew.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true;
+    moved = false;
+    sx = e.clientX;
+    sl = crew.scrollLeft;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 4) {
+      moved = true;
+      crew.classList.add("is-dragging");
+    }
+    if (moved) crew.scrollLeft = sl - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    crew.classList.remove("is-dragging");
+  });
+  crew.addEventListener("dragstart", (e) => e.preventDefault());
+
+  crew.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+})();

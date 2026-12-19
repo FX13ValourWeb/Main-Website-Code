@@ -35,10 +35,8 @@ body :is(#events-page-section, #projects-page-section, #timeline-section, #execu
   background: none;
 }
 body #executives-page-section {
+  overflow: visible;
   padding-bottom: clamp(40px, 5vw, 72px);
-}
-body #viewAllExecutivesButton-Wrapper {
-  margin-top: 28px;
 }
 
 .sec-head {
@@ -766,85 +764,148 @@ body #events-page-section .event-participate-button {
 }
 
 /* =====================================================
-   PEOPLE (existing carousel, calmer cards)
+   PEOPLE · a roster that runs off the edge of the page
    ===================================================== */
-body #executives-page-section .sec-head {
-  margin-bottom: 8px;
+.crew-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
-body #executives-carousel-wrapper {
-  margin-top: 0;
+.crew-head .sec-title {
+  margin-bottom: 12px;
 }
-body .exec-node {
-  width: 300px;
-  height: 410px;
-  padding: 12px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: #10131a;
-  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+.crew-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-body .exec-node.active {
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.9);
-  transform: translateX(-50%) translateZ(0) scale(1.04);
-}
-body .exec-node.active:hover {
-  transform: translateX(-50%) translateZ(0) scale(1.06);
-}
-body .exec-card-inner {
-  justify-content: flex-start;
-  text-align: left;
-  align-items: stretch;
-}
-body .exec-img-container,
-body .exec-node.active .exec-img-container {
-  width: 100%;
-  height: 300px;
-  border-radius: 12px;
-  border: 0;
-  background: #1a1e27;
-  box-shadow: none;
-  margin: 0 0 14px;
-  transform: none;
-}
-body .exec-img-container img {
-  object-position: 50% 22%;
-}
-body .exec-info {
-  padding: 0 6px;
-}
-body .exec-name {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin: 0 0 2px;
-  text-transform: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-body .exec-role {
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--text-2);
-}
-body .carousel-btn {
+.crew-btn {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: rgba(16, 19, 26, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
 }
-body .carousel-btn:hover {
+.crew-btn:hover:not(:disabled) {
   background: var(--electric-blue);
   border-color: var(--electric-blue);
+}
+.crew-btn:focus-visible,
+.crew:focus-visible {
+  outline: 2px solid var(--electric-blue);
+  outline-offset: 3px;
+}
+.crew-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+body .crew-tools #viewAllExecutivesButton {
+  margin: 0 0 0 10px;
+  animation: none;
   box-shadow: none;
 }
-body #viewAllExecutivesButton-Wrapper {
-  text-align: left;
+
+/* the rail starts on the content edge and runs to the window edge */
+.crew {
+  margin-right: calc(-1 * var(--home-gutter) - max(0px, (100vw - var(--home-maxw)) / 2));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  cursor: grab;
+  border-radius: 14px 0 0 14px;
+}
+.crew::-webkit-scrollbar {
+  display: none;
+}
+.crew.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.crew-track {
   display: flex;
-  justify-content: center;
+  width: max-content;
+  padding-right: var(--home-gutter);
+}
+.crew-group + .crew-group {
+  margin-left: clamp(28px, 3vw, 44px);
+  padding-left: clamp(28px, 3vw, 44px);
+  border-left: 1px solid var(--hair);
+}
+.crew-label {
+  position: sticky;
+  left: 0;
+  width: max-content;
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.crew-group ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.crew-card {
+  width: clamp(200px, 18vw, 250px);
+  scroll-snap-align: start;
+}
+.crew-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #151922;
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+  outline-offset: -1px;
+  filter: saturate(0.8) brightness(0.92);
+  transition: filter 0.35s ease;
+  -webkit-user-drag: none;
+}
+.crew-card:hover img {
+  filter: none;
+}
+.crew-card h4 {
+  margin: 14px 0 2px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.crew-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.crew-progress {
+  height: 2px;
+  margin-top: clamp(28px, 3vw, 40px);
+  background: var(--hair);
+  overflow: hidden;
+  border-radius: 2px;
+}
+.crew-progress span {
+  display: block;
+  height: 100%;
+  width: 30%;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
 }
 
 /* =====================================================
@@ -935,6 +996,15 @@ body #viewAllExecutivesButton-Wrapper {
   }
   .ev-row {
     column-gap: 16px;
+  }
+  .crew-tools {
+    width: 100%;
+  }
+  body .crew-tools #viewAllExecutivesButton {
+    margin-left: auto;
+  }
+  .crew-card {
+    width: 62vw;
   }
   .aq-chart ol {
     gap: 14px;
